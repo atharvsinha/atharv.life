@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ComponentType } from "react";
-import { BrainCircuit, Cpu, Layers, GitBranch } from "lucide-react";
+import { Cpu, Layers, GitBranch } from "lucide-react";
 
 type Skill = {
   name: string;
@@ -26,7 +26,7 @@ const docUrls: Record<string, string> = {
   "React / TS": "https://react.dev/",
   "Python / FastAPI": "https://fastapi.tiangolo.com/",
   "Golang": "https://go.dev/doc/",
-  "PostgreSQL / NoSQL": "https://www.postgresql.org/docs/",
+  "PostgreSQL / pgvector": "https://www.postgresql.org/docs/",
   "WebSockets & Streaming": "https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API",
   "Tailwind CSS": "https://tailwindcss.com/docs",
   "Agora RTC": "https://docs.agora.io/en/",
@@ -37,15 +37,13 @@ const docUrls: Record<string, string> = {
   "GitHub Actions": "https://docs.github.com/en/actions",
   "RabbitMQ & SQS": "https://www.rabbitmq.com/documentation.html",
   "Amazon DynamoDB / S3": "https://aws.amazon.com/dynamodb/",
-  "Infrastructure as Code": "https://learn.hashicorp.com/terraform",
-
   // Tooling & Collaboration
   "Cursor / Antigravity": "https://www.cursor.com/",
   "Storybook": "https://storybook.js.org/docs",
   "Async Distributed Collab": "https://about.gitlab.com/company/culture/all-remote/guide/",
   "React Query": "https://tanstack.com/query/latest",
   "Git & Version Control": "https://git-scm.com/doc",
-  "Technical Translation": "https://en.wikipedia.org/wiki/Technical_translation"
+  "Slack API": "https://api.slack.com/docs"
 };
 
 
@@ -54,15 +52,15 @@ const skillCategories: SkillCategory[] = [
   {
     id: "fullstack",
     title: "Full-Stack & Backend Systems",
-    description: "Crafting extremely responsive frontend interfaces and high-concurrency robust APIs.",
+    description: "Building responsive frontend interfaces and high-concurrency backend APIs for production systems.",
     icon: Cpu,
     glowColor: "hover:shadow-[0_0_30px_-5px_rgba(20,184,166,0.3)] hover:border-teal-500 dark:hover:border-teal-400",
     skills: [
       { name: "Next.js (App Router)", context: "Optimized complex static/dynamic renders and route handlers." },
       { name: "React / TS", context: "Migrated class structures to hooks/context, eliminating deep prop drilling." },
-      { name: "Python / FastAPI", context: "Built performant microservices for automated form calculations." },
+      { name: "Python / FastAPI", context: "Built content-generation backends and automated form calculation services." },
       { name: "Golang", context: "Optimized backend objective data layers for Ernest portal." },
-      { name: "PostgreSQL / NoSQL", context: "Designed state-aware document schemas and transaction models." },
+      { name: "PostgreSQL / pgvector", context: "Designed state-aware schemas and vector stores for RAG knowledge bases." },
       { name: "WebSockets & Streaming", context: "Engineered real-time channels for live data synchronization." },
       { name: "Tailwind CSS", context: "Established bespoke designs with utility rules and modern styles." },
       { name: "Agora RTC", context: "Built live video widgets (Guitar Tuner, Chord Charts) on Pixical." },
@@ -80,7 +78,7 @@ const skillCategories: SkillCategory[] = [
       { name: "GitHub Actions", context: "Authored rigid CI/CD checkflows, verifying testing coverage." },
       { name: "RabbitMQ & SQS", context: "Engineered robust event message systems for async processing." },
       { name: "Amazon DynamoDB / S3", context: "Maintained massive form repositories and state maps." },
-      { name: "Infrastructure as Code", context: "Configured Serverless frameworks for modular cloud deployments." },
+
     ],
   },
   {
@@ -90,24 +88,13 @@ const skillCategories: SkillCategory[] = [
     icon: GitBranch,
     glowColor: "hover:shadow-[0_0_30px_-5px_rgba(245,158,11,0.3)] hover:border-amber-500 dark:hover:border-amber-400",
     skills: [
-      { name: "Cursor / Antigravity", context: "Leveraged agentic coding loops to amplify building speed by 3x." },
+      { name: "Cursor / Antigravity", context: "Used for faster iteration on solo and freelance builds." },
       { name: "Storybook", context: "Constructed component visual sandboxes for design consistency." },
       { name: "Async Distributed Collab", context: "Delivered products asynchronously across 3–5 timezones." },
       { name: "React Query", context: "Optimized complex server-state caching and form invalidation." },
       { name: "Git & Version Control", context: "Managed migrations from GitLab, saving $5,000 annually." },
+      { name: "Slack API", context: "Built approval workflows and content routing bots for stakeholder review." },
       { name: "Technical Translation", context: "Translated banking requisites into actionable engineering specs." },
-    ],
-  },
-  {
-    id: "ai",
-    title: "Applied AI & Reasoning Pipelines",
-    description: "Integrating reasoning patterns and LLM capabilities into production engineering work.",
-    icon: BrainCircuit,
-    glowColor: "hover:shadow-[0_0_30px_-5px_rgba(99,102,241,0.3)] hover:border-indigo-500 dark:hover:border-indigo-400",
-    skills: [
-      { name: "CoT / ReAct", context: "Engineered structured reasoning pipelines benchmarked for production reliability." },
-      { name: "Applied AI / LLM Integration", context: "Built model alignment and evaluation frameworks alongside core engineering work." },
-      { name: "Agentic Workflows", context: "Designed sandbox environments to test and optimize agent-driven task execution." },
     ],
   },
 ];
@@ -136,7 +123,7 @@ export default function TechStack() {
               Skills
             </h2>
             <p className="mt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              A full-stack toolkit for building and scaling production systems — frontend to cloud infrastructure, with applied AI integration where it solves a real problem.
+              A full-stack toolkit for building and scaling production systems — frontend to cloud infrastructure, with integrations and automation where they solve real problems.
             </p>
           </div>
         </div>
@@ -173,7 +160,7 @@ export default function TechStack() {
                   {category.skills.map((skill) => {
                     const isHovered = hoveredSkill === skill.name;
                     const docUrl = docUrls[skill.name];
-                    const isClickable = docUrl && skill.name !== "Async Distributed Collab" && skill.name !== "Technical Translation";
+                    const isClickable = docUrl && skill.name !== "Async Distributed Collab";
 
                     const badgeClass = isHovered
                       ? "bg-white/80 dark:bg-zinc-900/80 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold"

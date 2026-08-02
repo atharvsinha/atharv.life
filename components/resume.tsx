@@ -48,54 +48,96 @@ type Experience = {
 
 const experiences: Experience[] = [
   {
+    id: "freelance",
+    company: "Freelance / Independent",
+    role: "Full-Stack Engineer (Freelance)",
+    period: "Mar 2026 – Present",
+    location: "Remote, India",
+    asyncFriendly: true,
+    impactBadges: ["Solo 3-4 Day Build", "RAG + Multi-LLM Backend", "Slack → Docs Automation"],
+    achievements: [
+      "<strong>Platform architecture</strong>: Architected an AI content-generation platform (Next.js, FastAPI) combining a pgvector RAG knowledge base with live research retrieval (Perplexity) and a configurable multi-LLM backend, evaluated via LangSmith.",
+      "<strong>Workflow automation</strong>: Built a Slack-native bot routing generated content through a stakeholder approval workflow, publishing final output directly to Google Docs.",
+      "<strong>Delivery</strong>: Designed, built, and delivered the entire platform solo in a 3–4 day sprint."
+    ],
+    skills: ["Next.js", "FastAPI", "pgvector", "RAG", "LangSmith", "Slack API"],
+    highlights: [
+      { icon: Zap, text: "Delivered a full RAG + multi-LLM platform solo in a 3-4 day sprint" },
+      { icon: Layers, text: "Combined live research retrieval with a configurable multi-LLM backend" },
+    ],
+    bannerGradient: "from-violet-600 to-fuchsia-700 dark:from-violet-950/60 dark:to-fuchsia-950/40",
+    caseStudyBackground: "Working independently as a freelance full-stack engineer, I was brought on to architect and build an AI-powered content generation platform from scratch — combining retrieval-augmented generation, live research capabilities, and a stakeholder approval workflow, delivered end-to-end solo.",
+    caseStudyPhases: [
+      {
+        title: "Platform Architecture",
+        details: [
+          "Architected the core platform in Next.js and FastAPI, designing a pgvector-based RAG knowledge base for grounded content generation.",
+          "Integrated live research retrieval via Perplexity to supplement the knowledge base with current information.",
+          "Built a configurable multi-LLM backend, allowing model selection without re-architecting the pipeline."
+        ]
+      },
+      {
+        title: "Evaluation & Quality",
+        details: [
+          "Set up evaluation pipelines using LangSmith to track and validate output quality across LLM configurations."
+        ]
+      },
+      {
+        title: "Workflow Automation & Delivery",
+        details: [
+          "Built a Slack-native bot to route generated content through a stakeholder approval workflow before publishing.",
+          "Automated final publishing of approved content directly to Google Docs, closing the loop from generation to delivery.",
+          "Designed, built, and delivered the entire platform solo, end-to-end, in a 3–4 day sprint."
+        ]
+      }
+    ],
+    caseStudyOutcomes: [
+      "Delivered a complete AI content-generation platform — architecture through deployment — solo, in 3–4 days.",
+      "Built a fully automated pipeline from content generation through stakeholder approval to final publishing."
+    ]
+  },
+  {
     id: "turing",
     company: "ServiceNow (via Turing)",
     role: "Senior Software Engineer & Technical Pod Lead",
     period: "Oct 2024 – Jan 2026",
     location: "Remote, India",
     asyncFriendly: true,
-    impactBadges: ["99% Pod Accuracy", "4-Engineer Pod Lead", "5 Time Zones"],
+    impactBadges: ["99% Pod Accuracy", "4-6 Engineer Pod", "4-5 Time Zones"],
     achievements: [
-      "<strong>Technical leadership</strong>: Promoted to Pod Lead within weeks of joining, leading a 4-engineer pod across 5 time zones and achieving a project-leading <strong>99% client-rated accuracy score</strong>.",
-      "<strong>Systems engineering</strong>: Architected and shipped enterprise workflow systems in Python, engineering structured reasoning pipelines (<strong>Chain-of-Thought + ReAct</strong>) benchmarked against Gemini 2.5 Flash for production reliability.",
-      "<strong>Quality standards</strong>: Authored evaluation frameworks and data-quality engineering standards adopted project-wide."
+      "<strong>Technical leadership</strong>: Fast-tracked to Pod Lead within weeks of joining, providing technical leadership and mentorship to a pod of 4-6 engineers across 4-5 time zones, reaching a 99% client-rated accuracy score on deliverables for enterprise clients ServiceNow and Microsoft.",
+      "<strong>Quality engineering</strong>: Designed SQL-based outcome verifiers and structured test cases to validate system behavior against defined correctness criteria, operating within a large-scale evaluation harness used to assess production system quality.",
+      "<strong>Standards & mentorship</strong>: Authored evaluation content — system prompts, tool definitions, test scenarios — and drove adoption of quality standards across the pod."
     ],
-    skills: ["Python", "CoT / ReAct", "System Design", "Technical Leadership", "Distributed Systems", "Pandas"],
+    skills: ["Python", "SQL", "System Design", "Technical Leadership", "Distributed Systems", "Quality Engineering"],
     highlights: [
-      { icon: Users, text: "Led 4-engineer pod across 5 time zones asynchronously" },
-      { icon: Award, text: "Engineered reasoning pipelines benchmarked against Gemini 2.5 Flash", badge: "CoT / ReAct" },
+      { icon: Users, text: "Led a 4-6 engineer pod across 4-5 time zones, asynchronously" },
+      { icon: Award, text: "Designed SQL-based outcome verifiers within a large-scale evaluation harness", badge: "Quality Engineering" },
     ],
     bannerGradient: "from-indigo-600 to-blue-700 dark:from-indigo-950/60 dark:to-blue-950/40",
-    caseStudyBackground: "I joined ServiceNow via Turing as a Senior Software Engineer and was promoted to Technical Pod Lead within weeks. I coordinated a distributed team of engineers, architected Python-based enterprise workflow systems with structured reasoning pipelines (Chain-of-Thought + ReAct), and authored the quality evaluation standards adopted project-wide — including supporting applied-AI workstreams like model alignment and reasoning-pipeline benchmarking.",
+    caseStudyBackground: "I joined ServiceNow via Turing as a Senior Software Engineer and was fast-tracked to Technical Pod Lead within weeks. I led a distributed pod of 4-6 engineers across 4-5 time zones, and designed SQL-based outcome verifiers and structured test cases within a large-scale evaluation harness used to assess production system quality for enterprise clients ServiceNow and Microsoft.",
     caseStudyPhases: [
       {
         title: "Phase 1: Technical Leadership & Pod Management",
         details: [
-          "Promoted to Pod Lead shortly after joining the team, directing a 4-engineer pod across 5 time zones.",
-          "Coordinated task delegation and reviews asynchronously, maintaining high velocity and collaboration.",
+          "Fast-tracked to Pod Lead within weeks of joining, directing a pod of 4-6 engineers across 4-5 time zones.",
+          "Coordinated task delegation and reviews asynchronously, maintaining high velocity across a distributed team.",
           "Achieved a project-leading <strong>99% client-rated accuracy score</strong> on final deliverables."
         ]
       },
       {
-        title: "Phase 2: Reasoning Pipelines & Benchmarking",
+        title: "Phase 2: Quality Engineering & Evaluation",
         details: [
-          "Architected and shipped robust enterprise workflow systems in Python.",
-          "Implemented structured reasoning traces using <strong>Chain-of-Thought (CoT) and ReAct</strong> thinking patterns to handle complex multi-step tasks.",
-          "Evaluated and benchmarked reasoning pipelines against Gemini 2.5 Flash to ensure production-level latency and accuracy reliability."
-        ]
-      },
-      {
-        title: "Phase 3: Applied AI Workstreams",
-        details: [
-          "Supported model alignment work (RLHF, SFT) and built RL Gym sandbox environments to test agentic workflows alongside the core engineering roadmap.",
-          "Designed dataset specifications and evaluation frameworks used to fine-tune and align models on reasoning and instruction-following tasks."
+          "Designed SQL-based outcome verifiers to validate system behavior against defined correctness criteria.",
+          "Built structured test cases and golden-path trajectories used within a large-scale evaluation harness.",
+          "Authored evaluation content — system prompts, tool definitions, and test scenarios — adopted across the pod."
         ]
       }
     ],
     caseStudyOutcomes: [
-      "Led a 4-engineer pod to achieve a project-leading <strong>99% client-rated accuracy score</strong>.",
-      "Successfully built enterprise workflow systems and reasoning pipelines (CoT + ReAct) benchmarked against Gemini 2.5 Flash.",
-      "Authored evaluation frameworks and data-quality engineering standards adopted project-wide."
+      "Led a 4-6 engineer pod across 4-5 time zones to a project-leading <strong>99% client-rated accuracy score</strong>.",
+      "Designed SQL-based outcome verifiers and structured test cases within a large-scale evaluation harness.",
+      "Authored evaluation content and quality standards adopted project-wide."
     ]
   },
   {
@@ -105,49 +147,49 @@ const experiences: Experience[] = [
     period: "Jun 2024 – Aug 2024",
     location: "Remote",
     asyncFriendly: true,
-    impactBadges: ["75% Friction Reduction", "50% Latency Cut", "PWA Integration"],
+    impactBadges: ["5 Screens → 1", "50% Latency Cut", "PWA + i18n"],
     achievements: [
-      "<strong>Product delivery</strong>: Revamped the core objectives portal (React, React Query, Go), reducing user workflow friction by <strong>75%</strong> and lifting daily active engagement.",
-      "<strong>Performance</strong>: Re-engineered a legacy timeline system into a high-performance, graph-based visualization tool with custom React rendering, cutting data access latency by <strong>50%</strong>.",
-      "<strong>Platform work</strong>: Integrated the rebuilt workspace into Ernest's PWA, optimized backend Go API endpoints, and contributed core components to a Storybook-driven design system."
+      "<strong>Product delivery</strong>: Redesigned the objectives portal's project timeline into an interactive, multi-tenant graph surfacing each user's own objectives directly on hover, cutting objective lookup from 5 screens to 1.",
+      "<strong>Backend architecture</strong>: Decoupled objectives out of a large, slow-to-query production table into a dedicated backend service — writing SQL migrations to support the schema split — cutting data access latency by 50% and enabling in-dashboard create/edit/delete of projects via modals.",
+      "<strong>Platform work</strong>: Created Ernest's PWA and added i18n support for a multilingual workforce of foremen and workers; containerized local dev and CI workflows with Docker and Makefile-driven build scripts.",
+      "<strong>Design system</strong>: Contributed reusable components to a Storybook-driven design system adopted across the engineering team."
     ],
-    skills: ["TypeScript", "React", "React Query", "Golang", "PWA", "Storybook"],
+    skills: ["TypeScript", "React", "Go", "SQL", "PWA", "Docker", "Storybook"],
     highlights: [
-      { icon: Zap, text: "Optimized Go API endpoints and reduced database query loads" },
-      { icon: TrendingUp, text: "75% workflow friction reduced for portal users" }
+      { icon: TrendingUp, text: "Cut objective lookup from 5 screens to 1 via an interactive graph view" },
+      { icon: Zap, text: "Cut data access latency 50% by decoupling objectives into a dedicated service" }
     ],
     bannerGradient: "from-teal-600 to-emerald-700 dark:from-teal-900/60 dark:to-emerald-900/40",
-    caseStudyBackground: "I contracted as a Software Engineer at Ernest (joinernest.com) to resolve high-friction user paths in their OKR (Objectives and Key Results) platform, which is used daily by enterprise team leads. Working in a distributed remote setup, I focused on frontend optimization, backend API latency reduction, and component consistency.",
+    caseStudyBackground: "I contracted as a Software Engineer at Ernest to resolve high-friction user paths in their OKR (Objectives and Key Results) platform, used daily by foremen, workers, and planners in the field. Working in a distributed remote setup, I focused on frontend redesign, backend decoupling, and internationalization for a non-desk workforce.",
     caseStudyPhases: [
       {
-        title: "Objectives Portal Revamp",
+        title: "Objectives Portal Redesign",
         details: [
-          "Rewrote the objectives portal using React, React Query, and Go.",
-          "Optimized state rendering and queries, reducing user workflow friction by <strong>75%</strong>.",
-          "Helped drive user engagement by providing a faster, cleaner objective tracking experience."
+          "Redesigned the project timeline into an interactive, multi-tenant graph that surfaces each user's own objectives directly on hover.",
+          "Cut objective lookup from 5 separate screens down to 1, significantly reducing time-to-find for daily users."
         ]
       },
       {
-        title: "Interactive Timeline & Performance Tuning",
+        title: "Backend Decoupling & Latency",
         details: [
-          "Re-engineered a legacy timeline system into a high-performance, graph-based visualization tool.",
-          "Implemented optimized custom React rendering, cutting data access latency by <strong>50%</strong>.",
-          "Created a seamless, interactive user experience for viewing project milestones."
+          "Decoupled objectives out of a large, slow-to-query production table into a dedicated backend service.",
+          "Wrote SQL migrations to support the schema split.",
+          "Cut data access latency by <strong>50%</strong>, and enabled in-dashboard create/edit/delete of projects via modals."
         ]
       },
       {
-        title: "PWA & Storybook Integration",
+        title: "PWA, i18n & Platform Work",
         details: [
-          "Integrated the rebuilt objectives workspace into Ernest's PWA framework for offline capability.",
-          "Optimized backend Go API endpoints to ensure low response times.",
-          "Contributed core reusable components to the shared Storybook-driven design system."
+          "Built Ernest's PWA and added i18n support for a multilingual workforce of foremen and workers.",
+          "Containerized local dev and CI workflows with Docker and Makefile-driven build scripts.",
+          "Contributed reusable components to a Storybook-driven design system adopted across the engineering team."
         ]
       }
     ],
     caseStudyOutcomes: [
-      "Reduced user workflow friction in the objectives portal by <strong>75%</strong>.",
-      "Cut project timeline data access latency by <strong>50%</strong>.",
-      "Successfully integrated the workspace into the PWA and contributed to the shared Storybook design system."
+      "Cut objective lookup from <strong>5 screens to 1</strong> via a redesigned, interactive timeline graph.",
+      "Cut data access latency by <strong>50%</strong> by decoupling objectives into a dedicated backend service.",
+      "Shipped a PWA with i18n support for a multilingual field workforce, containerized for consistent local/CI environments."
     ]
   },
   {
@@ -157,48 +199,57 @@ const experiences: Experience[] = [
     period: "Aug 2023 – Jun 2024",
     location: "Bangalore, India",
     asyncFriendly: false,
-    impactBadges: ["$5,000 Saved", "50+ Dynamic Formulas", "Context API Migration"],
+    impactBadges: ["2-3min → 20-30s", "46 State Formulas", "$5,000 Saved"],
     achievements: [
-      "<strong>Architecture</strong>: Architected modular client-side state (React, Context API), eliminating multi-level prop-drilling across <strong>50+ dynamic workspaces</strong>.",
-      "<strong>Core systems</strong>: Engineered a decoupled, multi-tenant calculation engine in Node.js computing <strong>50+ dynamic insurance formulas</strong> with state-by-state validation.",
-      "<strong>Client leadership</strong>: Technical Lead and primary client liaison for US banking enterprise clients, translating business goals into engineering blueprints while mentoring 3 junior developers.",
-      "<strong>Infrastructure</strong>: Spearheaded GitLab→GitHub migration, cutting operational overhead by <strong>$5,000/year</strong>."
+      "<strong>Systems architecture</strong>: Owned the system design to decouple a monolithic multi-tenant insurance calculation engine (46 US state-regulated formulas) into a distributed service, architecting and optimizing the underlying DynamoDB schema to support real-time quote calculation — cutting quote generation time from 2-3 minutes to 20-30 seconds and client onboarding from 2 months to 2 weeks.",
+      "<strong>Reliability engineering</strong>: Added validation layers to the quote generation pipeline to catch malformed inputs (e.g. invalid FEIN numbers) before they entered calculation, preventing mid-pipeline failures and improving reliability across all 46 state-specific formulas.",
+      "<strong>Frontend architecture</strong>: Architected modular client-side state (React, Context API), eliminating multi-level prop-drilling across 45-50 environment instances (dev/staging/QA/production across multiple client projects).",
+      "<strong>Client leadership</strong>: Owned direct technical discovery calls with clients and business stakeholders, resolving ambiguous requirements in real time and translating them into cross-functional engineering specs, while mentoring 4+ junior developers.",
+      "<strong>Infrastructure</strong>: Migrated all instances from GitLab to GitHub, redesigning CI/CD workflows, cutting operational overhead by $5,000/year."
     ],
-    skills: ["TypeScript", "React", "Node.js", "Context API", "AWS", "Serverless", "Docker", "GitLab", "GitHub"],
+    skills: ["TypeScript", "React", "Node.js", "DynamoDB", "Context API", "AWS", "Docker", "GitLab", "GitHub"],
     highlights: [
-      { icon: Users, text: "Technical Lead and client liaison for US banking enterprise clients" },
-      { icon: Layers, text: "Migrated GitLab infra to GitHub, reducing cloud billing by $5,000/yr" }
+      { icon: Layers, text: "Architected the DynamoDB schema powering real-time quote calc, cutting quote time from 2-3 min to 20-30 sec" },
+      { icon: Users, text: "Client liaison + technical lead, mentoring 4+ junior developers" }
     ],
     bannerGradient: "from-zinc-700 to-slate-800 dark:from-zinc-800/80 dark:to-slate-900/60",
-    caseStudyBackground: "I was brought on as a Senior Software Engineer to overhaul InsureComp's legacy monolithic client-side application, stabilize its multi-state calculation backend, and act as Technical Lead and client liaison for US banking enterprise clients.",
+    caseStudyBackground: "I was brought on as a Senior Software Engineer to overhaul InsureComp's legacy monolithic client-side application, redesign its multi-state calculation backend, and act as Technical Lead and client liaison for US banking enterprise clients.",
     caseStudyPhases: [
       {
-        title: "Core Architectural Overhaul",
+        title: "Calculation Engine & DynamoDB Architecture",
         details: [
-          "Shifted the entire client-side codebase from class-based React to functional React and the Context API.",
-          "Decoupled complex layout elements from underlying state controllers, completely eliminating prop drilling across 50+ dynamic workspaces."
+          "Owned the system design to decouple a monolithic multi-tenant calculation engine (46 US state-regulated formulas) into a distributed service.",
+          "Architected and optimized the underlying DynamoDB schema to support real-time quote calculation.",
+          "Cut quote generation time from <strong>2-3 minutes to 20-30 seconds</strong>, and client onboarding from <strong>2 months to 2 weeks</strong>."
         ]
       },
       {
-        title: "Decoupled 50-State Calculation Engine",
+        title: "Reliability & Validation",
         details: [
-          "Designed and deployed a multi-tenant interest and premium calculation engine in Node.js.",
-          "Handled 50+ different complex insurance formulas specific to each US state, validating calculations dynamically against strict state-by-state regulatory specs.",
-          "Mentored 3 junior developers on the complex insurance backend calculations."
+          "Added validation layers to the quote generation pipeline to catch malformed inputs (e.g. invalid FEIN numbers) before they entered calculation.",
+          "Prevented mid-pipeline failures, improving reliability across all 46 state-specific formulas."
         ]
       },
       {
-        title: "DevOps & Infrastructure",
+        title: "Frontend Architecture",
         details: [
-          "Led the transition of the repository, dev pipeline, and CI/CD infrastructure from GitLab to GitHub.",
-          "Optimized CI/CD pipelines, saving the company $5,000/year in operational and SaaS billing overhead."
+          "Shifted the client-side codebase to functional React and the Context API.",
+          "Eliminated multi-level prop-drilling across 45-50 environment instances spanning dev/staging/QA/production across multiple client projects."
+        ]
+      },
+      {
+        title: "Client Leadership & Infrastructure",
+        details: [
+          "Owned direct technical discovery calls with clients and business stakeholders, translating ambiguous requirements into cross-functional engineering specs.",
+          "Mentored 4+ junior developers on the insurance backend calculation systems.",
+          "Migrated all instances from GitLab to GitHub, redesigning CI/CD workflows and cutting operational overhead by $5,000/year."
         ]
       }
     ],
     caseStudyOutcomes: [
-      "Saved <strong>$5,000/year</strong> in SaaS billing by migrating the codebase from GitLab to GitHub.",
-      "Successfully supported calculations for all 50 states with zero post-deployment revision cycles.",
-      "Decoupled monolithic state structures, reducing layout repaints and fixing UI lags."
+      "Cut quote generation time from <strong>2-3 minutes to 20-30 seconds</strong> via a re-architected DynamoDB-backed calculation engine.",
+      "Cut client onboarding from <strong>2 months to 2 weeks</strong> via a reusable base-instance architecture.",
+      "Saved <strong>$5,000/year</strong> by migrating CI/CD infrastructure from GitLab to GitHub."
     ]
   },
   {
@@ -208,46 +259,45 @@ const experiences: Experience[] = [
     period: "Oct 2022 – May 2023",
     location: "Remote",
     asyncFriendly: true,
-    impactBadges: ["Biometric KYC Flows", "eSignatures Integration", "Automated Onboarding"],
+    impactBadges: ["15+ Integrations Shipped", "50-70% Faster Processing", "10+ Automated Workflows"],
     achievements: [
-      "<strong>Integrations</strong>: Engineered an automated integration marketplace linking Yoti's eSignature and biometric identity (KYC/age estimation) systems with enterprise B2B SaaS platforms.",
-      "<strong>Workflow automation</strong>: Designed an end-to-end employee onboarding workflow integrating Rippling, BambooHR, and Zoho for automated verification and documentation.",
-      "<strong>Payments</strong>: Built secure Stripe billing integrations unifying registration, KYC checks, and payment processing; expanded Yoti's B2B ecosystem with reusable workflow templates."
+      "<strong>Integrations</strong>: Built an integrations marketplace on Prismatic iPaaS connecting Yoti's eSignature and biometric KYC/age-estimation products to enterprise B2B platforms like Stripe, HubSpot, and Salesforce, shipping 15+ production integrations.",
+      "<strong>Lifecycle automation</strong>: Engineered 10+ automated user lifecycle workflows — create, update, deactivate — triggered by Yoti digital verification events and synced across HubSpot, Salesforce, Stripe, BambooHR, Rippling, and Zoho, covering onboarding, profile updates, and offboarding/deprovisioning on employee resignation.",
+      "<strong>Impact</strong>: Reduced manual processing time by 50-70% across the automated lifecycle workflows."
     ],
-    skills: ["Node.js", "Stripe", "eSignatures", "Biometrics", "API Integrations", "Workflow Automation"],
+    skills: ["Node.js", "Prismatic iPaaS", "Stripe", "eSignatures", "Biometrics", "Workflow Automation"],
     highlights: [
-      { icon: Clock, text: "Delivered B2B integrations with zero synchronous overhead" },
-      { icon: Layers, text: "Combined eSignature + biometric products with Rippling & Zoho" }
+      { icon: Layers, text: "Shipped 15+ production integrations on Prismatic iPaaS" },
+      { icon: Clock, text: "10+ automated lifecycle workflows, cutting manual processing time 50-70%" }
     ],
     bannerGradient: "from-purple-650 to-indigo-750 dark:from-purple-900/60 dark:to-indigo-900/40",
-    caseStudyBackground: "I focused on accelerating adoption of Yoti's secure core identity products: its eSignature platform and its biometric face recognition/age estimation engine. The goal was to build automated integrations and workflows connecting Yoti directly with popular enterprise HR and payment ecosystems.",
+    caseStudyBackground: "I focused on accelerating adoption of Yoti's core identity products — its eSignature platform and biometric face recognition/age-estimation engine — by building automated integrations and lifecycle workflows connecting Yoti directly with enterprise HR, CRM, and payment ecosystems.",
     caseStudyPhases: [
       {
-        title: "B2B SaaS Integration Marketplace",
+        title: "B2B Integration Marketplace",
         details: [
-          "Engineered an automated integration marketplace linking Yoti's identity systems with external business platforms.",
-          "Released multiple production-grade live integrations connecting biometric identity check and eSignature suites to popular business applications."
+          "Built an integrations marketplace on Prismatic iPaaS connecting Yoti's eSignature and biometric KYC/age-estimation products to platforms including Stripe, HubSpot, and Salesforce.",
+          "Shipped <strong>15+ production integrations</strong>."
         ]
       },
       {
-        title: "Automated Employee Onboarding Flow",
+        title: "Automated User Lifecycle Workflows",
         details: [
-          "Architected a multi-step onboarding integration that unified Rippling, BambooHR, and Zoho.",
-          "When an employee was hired, the workflow automatically triggered: automated welcome emails -> redirected to online KYC biometric face recognition/ID validation -> automatically requested eSignatures -> onboarded the verified user into the respective HR platforms."
+          "Engineered <strong>10+ automated workflows</strong> covering user create, update, and deactivate actions, triggered by Yoti digital verification events.",
+          "Synced lifecycle state across HubSpot, Salesforce, Stripe, BambooHR, Rippling, and Zoho — covering onboarding, profile updates, and offboarding/deprovisioning on employee resignation."
         ]
       },
       {
-        title: "Stripe Transactional Verification",
+        title: "Impact",
         details: [
-          "Built secure Stripe billing integrations that unified registration, KYC verification, and transaction processing.",
-          "Authored reusable workflow templates that enabled enterprise customers to quickly deploy custom integration paths."
+          "Reduced manual processing time by <strong>50-70%</strong> across the automated workflows."
         ]
       }
     ],
     caseStudyOutcomes: [
-      "Successfully automated B2B employee verification by integrating with Rippling, BambooHR, and Zoho.",
-      "Connected eSignature and KYC verification into a unified checkout flow using Stripe.",
-      "Shipped reusable integration templates to speed up client onboarding onto Yoti's platform."
+      "Shipped <strong>15+ production integrations</strong> on Prismatic iPaaS.",
+      "Engineered <strong>10+ automated user lifecycle workflows</strong> spanning 6 enterprise platforms.",
+      "Cut manual processing time by <strong>50-70%</strong>."
     ]
   },
   {
@@ -257,37 +307,46 @@ const experiences: Experience[] = [
     period: "Jan 2021 – Jun 2022",
     location: "Remote",
     asyncFriendly: false,
-    impactBadges: ["Agora RTC Live Video", "Low-Latency Streaming", "Product-Market Fit"],
+    impactBadges: ["100+ Students Reached", "Low-Latency Streaming", "PMF Research"],
     achievements: [
-      "<strong>Product engineering</strong>: Co-engineered a live, real-time extracurricular learning platform (Agora RTC) delivering low-latency video streaming for global users.",
+      "<strong>Product engineering</strong>: Built low-latency live classrooms with Agora RTC for real-time guitar, chess, and dance classes, reaching a global student base of 100+ students.",
+      "<strong>Platform work</strong>: Built an async video feedback system for student submissions and a video upload portal (AWS S3, Lambda) for streamlined content delivery.",
       "<strong>Collaboration</strong>: Partnered with founding stakeholders and early-stage investors on product-market fit research to guide platform direction."
     ],
-    skills: ["TypeScript", "React", "Agora RTC", "WebSockets", "Node.js"],
+    skills: ["TypeScript", "React", "Agora RTC", "WebSockets", "Node.js", "AWS S3", "Lambda"],
     highlights: [
-      { icon: Users, text: "Worked alongside founders validating product-market fits" },
-      { icon: Zap, text: "Co-engineered live video learning platform using Agora RTC" }
+      { icon: Users, text: "Worked alongside founders and investors validating product-market fit" },
+      { icon: Zap, text: "Built low-latency live classrooms reaching 100+ students globally" }
     ],
     bannerGradient: "from-rose-500 to-amber-600 dark:from-rose-950/40 dark:to-amber-950/20",
-    caseStudyBackground: "I joined Better Ed Co as a Full-Stack Software Engineer, working as one of the early hires. I co-engineered their live extracurricular learning platform, focusing on real-time video delivery and collaborating with the founding team to refine product features and market fit.",
+    caseStudyBackground: "I joined Better Ed Co as a Full-Stack Software Engineer, working as one of the early hires. I co-engineered their live extracurricular learning platform, focusing on real-time video delivery for a global student base, and collaborated with the founding team and investors to refine product features and market fit.",
     caseStudyPhases: [
       {
-        title: "Agora RTC Live Classroom",
+        title: "Live Classroom Infrastructure",
         details: [
-          "Co-engineered a live, real-time extracurricular learning platform using Agora RTC.",
-          "Optimized video streams to ensure low-latency delivery for global users."
+          "Built low-latency live classrooms using Agora RTC for real-time guitar, chess, and dance instruction.",
+          "Delivered a stable streaming experience to a global student base of <strong>100+ students</strong>."
+        ]
+      },
+      {
+        title: "Async Feedback & Content Delivery",
+        details: [
+          "Built an async video feedback system for student submissions.",
+          "Built a video upload portal (AWS S3, Lambda) for streamlined content delivery."
         ]
       },
       {
         title: "Product & Market Research",
         details: [
-          "Worked closely with founding stakeholders to perform user analytics and product-market fit research.",
-          "Translated user feedback and engagement metrics into actionable software feature specifications."
+          "Worked closely with founding stakeholders and early-stage investors on product-market fit research.",
+          "Translated user feedback and engagement patterns into feature specifications guiding platform direction."
         ]
       }
     ],
     caseStudyOutcomes: [
-      "Delivered a low-latency real-time video learning platform.",
-      "Successfully refined product features based on direct user metrics and market fit research."
+      "Delivered a low-latency live classroom platform reaching <strong>100+ students</strong> globally.",
+      "Shipped an async feedback and content delivery system on AWS S3/Lambda.",
+      "Contributed to product-market fit research alongside founders and investors."
     ]
   },
   {
@@ -297,33 +356,42 @@ const experiences: Experience[] = [
     period: "May 2019 – Jul 2019",
     location: "India",
     asyncFriendly: false,
-    impactBadges: ["Data Classification", "Predictive Analysis", "Pandas DataFrames"],
+    impactBadges: ["Branch-Level Incident Analysis", "Staffing Recommendations", "Pandas / Matplotlib / Seaborn"],
     achievements: [
-      "<strong>Data Science</strong>: Ingested, cleaned, and processed datasets using Pandas, Matplotlib, and Seaborn to build data classification, predictive analysis, and visual reports."
+      "<strong>Data analysis</strong>: Ingested, cleaned, and processed datasets using Pandas, Matplotlib, and Seaborn to build data classification, predictive analysis, and visual reports.",
+      "<strong>Operational insight</strong>: Analyzed branch-level ticket incident data to identify regions with disproportionately high incident volume, and recommended additional manpower deployment to those regions."
     ],
     skills: ["Python", "Pandas", "Matplotlib", "Seaborn", "Data Analysis"],
     highlights: [
-      { icon: TrendingUp, text: "Optimized internal reporting with predictive scripts" }
+      { icon: TrendingUp, text: "Identified high-incident branches and recommended staffing changes from ticket data analysis" }
     ],
     bannerGradient: "from-sky-600 to-blue-800 dark:from-sky-900/60 dark:to-blue-950/40",
-    caseStudyBackground: "During my internship at Sterlite Technologies, I worked with the data team to build data pipelines, classification tools, and visualizations for internal quality reporting.",
+    caseStudyBackground: "During my internship at Sterlite Technologies, I worked with the data team to build data pipelines, classification tools, and visualizations for internal quality and operations reporting.",
     caseStudyPhases: [
       {
         title: "Data Pipelines & Classification",
         details: [
-          "Built python-based scripts using Pandas to clean and structure historical data.",
-          "Developed data classification and predictive analysis models to optimize quality assessments."
+          "Built Python-based scripts using Pandas to clean and structure historical operational data.",
+          "Developed classification and analysis workflows to support internal quality assessments."
         ]
       },
       {
-        title: "Data Visualizations",
+        title: "Operational Analysis",
         details: [
-          "Created visual reporting templates using Matplotlib and Seaborn to display analysis results."
+          "Analyzed branch-level ticket incident data to identify regions with disproportionately high incident volume.",
+          "Recommended additional manpower deployment to high-incident regions based on the analysis."
+        ]
+      },
+      {
+        title: "Reporting & Visualization",
+        details: [
+          "Created visual reporting templates using Matplotlib and Seaborn to communicate findings to the team."
         ]
       }
     ],
     caseStudyOutcomes: [
-      "Delivered predictive analysis and visualization scripts that streamlined internal reporting."
+      "Identified high-incident branches from ticket data and recommended staffing adjustments.",
+      "Delivered visualization and reporting tooling used for internal quality/operations reporting."
     ]
   }
 ];
