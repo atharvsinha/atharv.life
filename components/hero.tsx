@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type SVGProps } from "react";
+import { useState, useEffect, type SVGProps } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -13,6 +13,7 @@ import {
   ArrowRight,
   Sparkles,
 } from "lucide-react";
+import { play8BitClick, play8BitHover } from "../lib/audio";
 
 // Inline brand SVGs matching Lucide feather style
 const GithubIcon = (props: SVGProps<SVGSVGElement>) => (
@@ -130,6 +131,20 @@ const personas: Persona[] = [
 
 export default function Hero({ onContactClick }: { onContactClick: () => void }) {
   const [activePersona, setActivePersona] = useState<Persona>(personas[0]);
+  const [is80sVibe, setIs80sVibe] = useState(false);
+  const [isDark, setIsDark] = useState(true);
+
+  useEffect(() => {
+    const checkVibe = () => {
+      setIs80sVibe(document.documentElement.classList.contains("vibe-80s"));
+      setIsDark(document.documentElement.classList.contains("dark"));
+    };
+    checkVibe();
+
+    const observer = new MutationObserver(checkVibe);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   const getPersonaColor = () => {
     switch (activePersona.id) {
@@ -143,13 +158,13 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
 
   return (
     <section className="relative min-h-[92vh] flex flex-col items-center justify-center pt-28 pb-16 px-6">
-      {/* Background Dots Grid — fades to transparent at the bottom so no hard section boundary */}
+      {/* Background Dots Grid */}
       <div
         className="absolute inset-0 bg-grid-pattern pointer-events-none"
         style={{ maskImage: "linear-gradient(to bottom, black 60%, transparent 100%)", WebkitMaskImage: "linear-gradient(to bottom, black 60%, transparent 100%)", opacity: 1 }}
       />
 
-      {/* Dynamic Glowing Aura behind the card */}
+      {/* Dynamic Glowing Aura */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] md:w-[750px] h-[550px] md:h-[750px] rounded-full aura-glow"
         style={{
@@ -157,47 +172,61 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
         }}
       ></div>
 
-      {/* Main Container wrapping the Left-Aligned Split Dashboard inside a Card */}
+      {/* Main Container */}
       <div className="max-w-6xl mx-auto w-full relative z-10">
-
-        {/* The Outer Hero Card System with Vibrant Ambient Accents */}
         <div
-          className="w-full glass-panel p-6 sm:p-8 lg:p-12 rounded-[2.5rem] bg-white/60 dark:bg-[#0c0c0e]/40 backdrop-blur-xl border border-zinc-200/50 dark:border-zinc-800/80 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative overflow-hidden lg:h-[680px]"
-          style={{
-            boxShadow: `0 30px 70px -20px rgba(0, 0, 0, 0.12), 0 0 100px -10px ${getPersonaColor()}1a`,
-            borderColor: `${getPersonaColor()}26`
-          }}
+          className={`w-full p-6 sm:p-8 lg:p-12 transition-all duration-300 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative overflow-hidden lg:min-h-[660px] ${
+            is80sVibe
+              ? "pixel-card bg-[#ffffff] dark:bg-[#131625] crt-scanlines border-4 border-zinc-900 dark:border-cyan-400 shadow-[6px_6px_0px_#121218] dark:shadow-[6px_6px_0px_#00f0ff]"
+              : "glass-panel rounded-[2.5rem] bg-white/60 dark:bg-[#0c0c0e]/40 backdrop-blur-xl border border-zinc-200/50 dark:border-zinc-800/80 shadow-2xl"
+          }`}
+          style={
+            !is80sVibe
+              ? {
+                  boxShadow: `0 30px 70px -20px rgba(0, 0, 0, 0.12), 0 0 100px -10px ${getPersonaColor()}1a`,
+                  borderColor: `${getPersonaColor()}26`,
+                }
+              : {}
+          }
         >
-          {/* Internal card dynamic glow */}
-          <div
-            className="absolute -top-40 -right-40 w-96 h-96 rounded-full blur-[100px] pointer-events-none opacity-45 dark:opacity-30 transition-all duration-700"
-            style={{
-              background: `radial-gradient(circle, ${activePersona.glowColor} 0%, transparent 70%)`
-            }}
-          ></div>
-
-          {/* Left Column: Left-Aligned Portfolio Content (7/12 width) */}
+          {/* Left Column: Content (7/12 width) */}
           <div className="lg:col-span-7 flex flex-col items-start text-left relative z-10 w-full order-2 lg:order-1">
 
             {/* Status / Badge */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200/80 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-6 shadow-xs">
-              <Sparkles className="h-3.5 w-3.5 animate-pulse" style={{ color: getPersonaColor() }} />
-              <span className="font-semibold">{`software · tech · music · travel · diving`}</span>
-            </div>
+            {is80sVibe ? (
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-zinc-900 text-yellow-300 dark:text-cyan-400 border-2 border-zinc-900 dark:border-cyan-400 font-mono text-xs font-bold uppercase tracking-widest mb-6 shadow-[3px_3px_0px_#d81b60] dark:shadow-[3px_3px_0px_#00f0ff]">
+                <Sparkles className="h-3.5 w-3.5 animate-pulse" />
+                <span>{`software · tech · music · travel · diving`}</span>
+              </div>
+            ) : (
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-zinc-200/80 dark:border-zinc-800/80 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-sm text-xs font-mono text-zinc-600 dark:text-zinc-400 mb-6 shadow-xs">
+                <Sparkles className="h-3.5 w-3.5 animate-pulse" style={{ color: getPersonaColor() }} />
+                <span className="font-semibold">{`software · tech · music · travel · diving`}</span>
+              </div>
+            )}
 
             {/* Persona Switcher Menu */}
-            <div className="flex flex-wrap gap-2 mb-8 w-full">
+            <div className="flex flex-wrap gap-2 mb-6 w-full">
               {personas.map((persona) => {
                 const Icon = persona.icon;
                 const isActive = activePersona.id === persona.id;
                 return (
                   <button
                     key={persona.id}
-                    onClick={() => setActivePersona(persona)}
-                    className={`flex items-center gap-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-all duration-300 cursor-pointer ${isActive
-                      ? `${persona.accentClass} shadow-xs scale-105 border-current font-bold`
-                      : "bg-white/30 dark:bg-zinc-900/20 border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50"
-                      }`}
+                    onClick={() => {
+                      if (is80sVibe) play8BitClick();
+                      setActivePersona(persona);
+                    }}
+                    onMouseEnter={() => is80sVibe && play8BitHover()}
+                    className={`flex items-center gap-2 px-3.5 py-1.5 text-xs font-mono font-bold uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                      is80sVibe
+                        ? isActive
+                          ? "bg-pink-600 text-white dark:bg-cyan-400 dark:text-black border-2 border-black dark:border-cyan-200 shadow-[3px_3px_0px_#000]"
+                          : "bg-zinc-100 dark:bg-zinc-800 border-2 border-zinc-800 dark:border-zinc-700 text-zinc-900 dark:text-zinc-200 hover:border-black shadow-[2px_2px_0px_#000]"
+                        : isActive
+                        ? `${persona.accentClass} rounded-xl shadow-xs scale-105 border-current font-bold border`
+                        : "rounded-xl bg-white/30 dark:bg-zinc-900/20 border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50"
+                    }`}
                   >
                     <Icon className="h-3.5 w-3.5" />
                     {persona.name}
@@ -206,31 +235,45 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
               })}
             </div>
 
-            {/* Main Fixed Headline Block */}
+            {/* Main Headline Block */}
             <div className="flex flex-col items-start w-full text-left mb-6">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 leading-[1.08]">
+              <h1
+                className={`tracking-tight leading-[1.1] ${
+                  is80sVibe
+                    ? "font-mono font-black text-4xl sm:text-5xl md:text-6xl text-pink-700 dark:text-cyan-400"
+                    : "text-zinc-900 dark:text-zinc-50 text-3xl sm:text-4xl md:text-5xl font-black"
+                }`}
+              >
                 Atharv Sinha
               </h1>
-              <h2 className="text-lg sm:text-xl font-mono font-bold mt-2.5 text-indigo-600 dark:text-indigo-400">
+
+              {/* Sub-headline */}
+              <h2
+                className={`font-bold mt-2.5 ${
+                  is80sVibe
+                    ? "font-mono text-lg sm:text-xl text-pink-700 dark:text-yellow-300"
+                    : "text-lg sm:text-xl font-mono text-indigo-600 dark:text-indigo-400"
+                }`}
+              >
                 Senior Full-Stack Software Engineer
               </h2>
-              <p className="text-xs font-mono font-semibold text-zinc-450 dark:text-zinc-500 mt-1.5 uppercase tracking-wider">
+              <p className="text-xs font-mono font-semibold text-zinc-600 dark:text-zinc-400 mt-1.5 uppercase tracking-wider">
                 Indie Musician &bull; Scuba Diver &bull; Traveller
               </p>
             </div>
 
             {/* Rotating Description/Tagline Block */}
-            <div className="min-h-[110px] sm:min-h-[90px] lg:h-[110px] flex items-start justify-start w-full mb-6">
+            <div className="min-h-[100px] sm:min-h-[80px] lg:h-[100px] flex items-start justify-start w-full mb-6">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePersona.id}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: 10 }}
-                  transition={{ duration: 0.35, ease: "easeOut" }}
+                  transition={{ duration: 0.3, ease: "easeOut" }}
                   className="flex flex-col items-start w-full text-left"
                 >
-                  <p className="text-sm sm:text-base leading-relaxed text-zinc-650 dark:text-zinc-300 font-normal max-w-xl">
+                  <p className="text-sm sm:text-base leading-relaxed text-zinc-800 dark:text-zinc-200 font-normal max-w-xl">
                     {activePersona.tagline}
                   </p>
                 </motion.div>
@@ -238,7 +281,11 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
             </div>
 
             {/* Metrics Statistics Grid */}
-            <div className="grid grid-cols-3 gap-2.5 sm:gap-4 w-full mb-8 border-t border-b border-zinc-200/50 dark:border-zinc-800/30 py-5 mt-2 min-h-[80px] lg:h-[90px]">
+            <div className={`grid grid-cols-3 gap-2.5 sm:gap-4 w-full mb-8 py-4 mt-2 min-h-[60px] ${
+              is80sVibe
+                ? "border-y-2 border-zinc-900 dark:border-cyan-400/40 bg-zinc-100 dark:bg-black/40 px-3"
+                : "border-t border-b border-zinc-200/50 dark:border-zinc-800/30"
+            }`}>
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activePersona.id}
@@ -247,12 +294,7 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
                   exit="exit"
                   variants={{
                     hidden: { opacity: 0 },
-                    visible: {
-                      opacity: 1,
-                      transition: {
-                        staggerChildren: 0.05
-                      }
-                    },
+                    visible: { opacity: 1, transition: { staggerChildren: 0.05 } },
                     exit: { opacity: 0 }
                   }}
                   className="col-span-3 grid grid-cols-3 w-full"
@@ -268,12 +310,18 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
                       className="flex flex-col items-start px-1"
                     >
                       <span
-                        className="text-xl sm:text-2xl md:text-3xl font-mono font-black tracking-tight leading-none transition-colors duration-500"
-                        style={{ color: getPersonaColor() }}
+                        className={`font-black tracking-tight leading-none ${
+                          is80sVibe
+                            ? "font-mono text-2xl sm:text-3xl md:text-4xl"
+                            : "text-xl sm:text-2xl md:text-3xl font-mono"
+                        }`}
+                        style={{ color: is80sVibe ? (isDark ? "#34d399" : "#be185d") : getPersonaColor() }}
                       >
                         {stat.value}
                       </span>
-                      <span className="text-[9px] sm:text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mt-1.5 leading-snug">
+                      <span className={`font-bold uppercase tracking-widest mt-1.5 leading-snug break-words text-zinc-600 dark:text-zinc-400 ${
+                        is80sVibe ? "font-mono text-[10px] sm:text-xs" : "text-[10px] sm:text-xs font-mono"
+                      }`}>
                         {stat.label}
                       </span>
                     </motion.div>
@@ -290,35 +338,43 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
                     href="https://open.spotify.com/track/7mltFXfytq3DLrOVo4FgUY?si=ad43f92a039c4aee"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-emerald-500/25 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                    onClick={() => is80sVibe && play8BitClick()}
+                    className={`w-full sm:w-auto px-5 py-2.5 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                      is80sVibe
+                        ? "font-mono uppercase tracking-wider border-2 border-emerald-700 dark:border-emerald-400 bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 shadow-[3px_3px_0px_#000]"
+                        : "rounded-xl border border-emerald-500/25 bg-emerald-500/5 hover:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 shadow-xs"
+                    }`}
                   >
                     <SpotifyIcon className="h-4 w-4" />
-                    Listen on Spotify
+                    Spotify Stream
                   </a>
                   <a
                     href="https://music.apple.com/in/album/slow-september-breeze-single/1842677108"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                    onClick={() => is80sVibe && play8BitClick()}
+                    className={`w-full sm:w-auto px-5 py-2.5 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                      is80sVibe
+                        ? "font-mono uppercase tracking-wider border-2 border-rose-700 dark:border-rose-400 bg-rose-500/20 text-rose-800 dark:text-rose-300 shadow-[3px_3px_0px_#000]"
+                        : "rounded-xl border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/10 text-rose-600 dark:text-rose-400 shadow-xs"
+                    }`}
                   >
                     <AppleMusicIcon className="h-4 w-4" />
-                    Listen on Apple Music
-                  </a>
-                  <a
-                    href="https://www.youtube.com/watch?v=xwflFXBKjSw"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-red-500/25 bg-red-500/5 hover:bg-red-500/10 text-red-600 dark:text-red-400 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
-                  >
-                    <YoutubeIcon className="h-4 w-4" />
-                    Watch on YouTube
+                    Apple Music
                   </a>
                 </div>
               ) : (
                 <div className="flex flex-col sm:flex-row items-center gap-3 w-full justify-start">
                   <button
-                    onClick={onContactClick}
-                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-zinc-950 text-white dark:bg-zinc-50 dark:text-black hover:scale-102 hover:shadow-md text-xs font-bold transition-all flex items-center justify-center gap-2 group cursor-pointer"
+                    onClick={() => {
+                      if (is80sVibe) play8BitClick();
+                      onContactClick();
+                    }}
+                    className={`w-full sm:w-auto px-6 py-2.5 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 group cursor-pointer ${
+                      is80sVibe
+                        ? "font-mono uppercase tracking-wider bg-pink-600 text-white dark:bg-cyan-400 dark:text-black border-2 border-black shadow-[4px_4px_0px_#000] hover:translate-x-[-2px] hover:translate-y-[-2px] active:translate-x-[2px] active:translate-y-[2px]"
+                        : "rounded-xl bg-zinc-950 text-white dark:bg-zinc-50 dark:text-black hover:scale-102 hover:shadow-md"
+                    }`}
                   >
                     Start Collaboration
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
@@ -327,7 +383,12 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
                     href="/resume"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto px-6 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xs text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-50 text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    onClick={() => is80sVibe && play8BitClick()}
+                    className={`w-full sm:w-auto px-6 py-2.5 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                      is80sVibe
+                        ? "font-mono uppercase tracking-wider border-2 border-zinc-900 dark:border-zinc-600 bg-zinc-100 dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 shadow-[3px_3px_0px_#000]"
+                        : "rounded-xl border border-zinc-200 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xs text-zinc-700 dark:text-zinc-300"
+                    }`}
                   >
                     <FileText className="h-3.5 w-3.5" />
                     View Resume
@@ -342,7 +403,12 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
                 href="https://github.com/atharvsinha"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all hover:scale-105 shadow-xs cursor-pointer"
+                onClick={() => is80sVibe && play8BitClick()}
+                className={`p-2.5 transition-all shadow-xs cursor-pointer ${
+                  is80sVibe
+                    ? "border-2 border-zinc-900 dark:border-cyan-400 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-cyan-400 shadow-[3px_3px_0px_#000]"
+                    : "rounded-xl border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50"
+                }`}
                 aria-label="GitHub Profile"
               >
                 <GithubIcon className="h-4.5 w-4.5" />
@@ -351,14 +417,24 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
                 href="https://linkedin.com/in/atharvsinha"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all hover:scale-105 shadow-xs cursor-pointer"
+                onClick={() => is80sVibe && play8BitClick()}
+                className={`p-2.5 transition-all shadow-xs cursor-pointer ${
+                  is80sVibe
+                    ? "border-2 border-zinc-900 dark:border-cyan-400 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-cyan-400 shadow-[3px_3px_0px_#000]"
+                    : "rounded-xl border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50"
+                }`}
                 aria-label="LinkedIn Profile"
               >
                 <LinkedinIcon className="h-4.5 w-4.5" />
               </a>
               <a
                 href="mailto:atharv.sinha27@gmail.com"
-                className="p-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50 hover:border-zinc-300 dark:hover:border-zinc-700 transition-all hover:scale-105 shadow-xs cursor-pointer"
+                onClick={() => is80sVibe && play8BitClick()}
+                className={`p-2.5 transition-all shadow-xs cursor-pointer ${
+                  is80sVibe
+                    ? "border-2 border-zinc-900 dark:border-cyan-400 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-cyan-400 shadow-[3px_3px_0px_#000]"
+                    : "rounded-xl border border-zinc-200 dark:border-zinc-800/80 text-zinc-500 dark:text-zinc-400 hover:bg-white/80 dark:hover:bg-zinc-900/80 hover:text-zinc-900 dark:hover:text-zinc-50"
+                }`}
                 aria-label="Email Me"
               >
                 <Mail className="h-4.5 w-4.5" />
@@ -367,38 +443,40 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
 
           </div>
 
-          {/* Right Column: Dynamic Stock Portrait Placeholder (5/12 width) */}
+          {/* Right Column: Portrait */}
           <div className="w-full lg:col-span-5 aspect-[4/5] max-w-[320px] md:max-w-[380px] lg:max-w-none relative group z-10 lg:mt-0 justify-self-center order-1 lg:order-2 mb-8 lg:mb-0">
-            {/* Glow backing matching active persona */}
             <div
-              className="absolute inset-0 rounded-[2rem] blur-2xl opacity-50 group-hover:opacity-75 transition-all duration-[1200ms] pointer-events-none"
-              style={{
-                background: `linear-gradient(to bottom right, ${getPersonaColor()}, #06b6d4)`
-              }}
-            ></div>
-
-            {/* Styled Picture Border */}
-            <div
-              className="w-full h-full rounded-[2rem] overflow-hidden border bg-zinc-100 dark:bg-zinc-900 shadow-2xl relative transition-all duration-700"
-              style={{
-                borderColor: `${getPersonaColor()}33`
-              }}
+              className={`w-full h-full relative overflow-hidden transition-all duration-500 ${
+                is80sVibe
+                  ? "border-4 border-zinc-900 dark:border-cyan-400 shadow-[6px_6px_0px_#121218] dark:shadow-[6px_6px_0px_#00f0ff] bg-black"
+                  : "rounded-[2rem] border bg-zinc-100 dark:bg-zinc-900 shadow-2xl"
+              }`}
             >
               <Image
                 src="/images/hero-portrait.jpg"
                 alt="Atharv Sinha - Creator Portrait"
                 fill
-                className="object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-104"
+                className={`object-cover transition-transform duration-[1800ms] ease-out group-hover:scale-104 ${
+                  is80sVibe ? "filter contrast-105 saturate-120 crt-scanlines" : ""
+                }`}
                 sizes="(max-w-768px) 100vw, (max-w-1200px) 33vw, 33vw"
                 priority
               />
-              {/* Cinematic Vignette Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/80 via-transparent to-transparent opacity-0 group-hover:opacity-75 transition-opacity duration-500 pointer-events-none"></div>
+
+              {/* CRT Header */}
+              {is80sVibe && (
+                <div className="absolute top-0 left-0 right-0 p-2 bg-zinc-950/90 text-cyan-400 font-pixel text-xs flex items-center justify-between border-b-2 border-cyan-400 z-20 select-none">
+                  <span>PORTFOLIO FEED</span>
+                  <span className="text-yellow-300 animate-pixel-blink">ONLINE</span>
+                </div>
+              )}
 
               {/* Glass Tag Label */}
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-zinc-950/60 dark:bg-black/40 backdrop-blur-md border border-white/10 text-white font-mono text-[10px] leading-tight flex items-center justify-between shadow-lg">
+              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-zinc-950/80 dark:bg-black/60 backdrop-blur-md border border-white/10 text-white font-mono text-[10px] leading-tight flex items-center justify-between shadow-lg">
                 <div className="flex flex-col">
-                  <span className="font-bold text-xs">Atharv Sinha</span>
+                  <span className={`font-bold text-xs ${is80sVibe ? "font-mono text-cyan-300" : ""}`}>
+                    Atharv Sinha
+                  </span>
                 </div>
                 <span
                   className="h-2 w-2 rounded-full pulse-indicator"
@@ -409,7 +487,6 @@ export default function Hero({ onContactClick }: { onContactClick: () => void })
           </div>
 
         </div>
-
       </div>
     </section>
   );

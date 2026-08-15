@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useState, useEffect, type ComponentType } from "react";
 import { Music, ExternalLink } from "lucide-react";
 import { SpotifyIcon, AppleMusicIcon, YoutubeIcon } from "./icons";
+import { play8BitClick, play8BitHover } from "../lib/audio";
 
 type AudioTrack = {
   id: string;
@@ -54,6 +55,18 @@ const tracks: AudioTrack[] = [
 
 export default function MusicPlayer() {
   const [activeTrack, setActiveTrack] = useState<AudioTrack>(tracks[0]);
+  const [is80sVibe, setIs80sVibe] = useState(false);
+
+  useEffect(() => {
+    const checkVibe = () => {
+      setIs80sVibe(document.documentElement.classList.contains("vibe-80s"));
+    };
+    checkVibe();
+
+    const observer = new MutationObserver(checkVibe);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   const directLinks = [
     {
@@ -78,29 +91,31 @@ export default function MusicPlayer() {
 
   return (
     <section id="music" className="py-24 px-6 relative">
-      {/* Ambient colorful background auras */}
-      <div className="absolute top-1/3 left-[10%] w-[500px] h-[500px] rounded-full bg-emerald-500/12 dark:bg-emerald-500/8 blur-[120px] pointer-events-none -z-10"></div>
-      <div className="absolute bottom-1/3 right-[10%] w-[450px] h-[450px] rounded-full bg-pink-500/10 dark:bg-pink-500/6 blur-[120px] pointer-events-none -z-10"></div>
-
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="h-px w-8 bg-zinc-400 dark:bg-zinc-700"></span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                Indie Music
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                {is80sVibe ? "Indie Music" : "Indie Music"}
               </span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            <h2 className={`text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 ${
+              is80sVibe ? "font-mono text-2xl md:text-3xl lg:text-4xl text-pink-700 dark:text-cyan-400 uppercase tracking-wider" : ""
+            }`}>
               Music
             </h2>
-            <p className="mt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="mt-4 text-zinc-700 dark:text-zinc-300 leading-relaxed">
               I like to write music about things I see, thoughts I have, stories I've lived on my travels, and emotions I'm trying to suppress or express. Explore my debut single, <strong>"Slow September Breeze"</strong>, across major streaming platforms.
             </p>
           </div>
 
-          <div className="inline-flex rounded-xl bg-zinc-100 dark:bg-zinc-900 p-1 border border-zinc-200/50 dark:border-zinc-800/80">
+          <div className={`inline-flex p-1 ${
+            is80sVibe
+              ? "border-2 border-zinc-900 dark:border-cyan-400 bg-zinc-100 dark:bg-zinc-900 shadow-[3px_3px_0px_#121218]"
+              : "rounded-xl bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/80"
+          }`}>
             {tracks.map((track) => {
               const TrackIcon = track.icon;
               const isActive = activeTrack.id === track.id;
@@ -108,12 +123,19 @@ export default function MusicPlayer() {
                 <button
                   key={track.id}
                   onClick={() => {
+                    if (is80sVibe) play8BitClick();
                     setActiveTrack(track);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold font-mono tracking-tight transition-all flex items-center gap-1.5 cursor-pointer ${isActive
-                    ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs border border-zinc-200/20"
-                    : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100"
-                    }`}
+                  onMouseEnter={() => is80sVibe && play8BitHover()}
+                  className={`px-3 py-1.5 text-xs font-mono font-semibold tracking-tight transition-all flex items-center gap-1.5 cursor-pointer ${
+                    is80sVibe
+                      ? isActive
+                        ? "bg-pink-600 text-white dark:bg-cyan-400 dark:text-black font-bold"
+                        : "text-zinc-700 dark:text-zinc-400 hover:text-black dark:hover:text-white"
+                      : isActive
+                      ? "rounded-lg bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs"
+                      : "rounded-lg text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-100"
+                  }`}
                 >
                   <TrackIcon className="h-3.5 w-3.5" />
                   {track.platform.toUpperCase()}
@@ -125,37 +147,48 @@ export default function MusicPlayer() {
 
         {/* Studio Player Layout */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
-
-          {/* Left Column: Active Player Embed (md:col-span-7) */}
-          <div className="md:col-span-7 p-6 md:p-8 rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/40 dark:bg-[#0f0f11]/40 backdrop-blur-xs flex flex-col justify-between min-h-[380px] transition-colors duration-600">
+          {/* Left Column: Active Player Embed */}
+          <div className={`md:col-span-7 p-6 md:p-8 flex flex-col justify-between min-h-[380px] transition-colors duration-600 ${
+            is80sVibe
+              ? "pixel-card bg-white dark:bg-[#131625] border-3 border-zinc-900 dark:border-cyan-400 shadow-[5px_5px_0px_#121218] dark:shadow-[5px_5px_0px_#00f0ff] crt-scanlines"
+              : "rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/40 dark:bg-[#0f0f11]/40 backdrop-blur-xs"
+          }`}>
             <div className="flex items-center justify-between w-full mb-4">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-                Player Output Channel
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
+                Now Playing
               </span>
-              <span className="text-[10px] font-mono font-semibold text-emerald-500 dark:text-emerald-400 px-2 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20">
-                Active Stream
+              <span className={`text-[10px] font-mono font-semibold px-2 py-0.5 ${
+                is80sVibe
+                  ? "bg-pink-600 text-white border border-black"
+                  : "rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20"
+              }`}>
+                ACTIVE STREAM
               </span>
             </div>
 
-            <div className="relative w-full rounded-2xl overflow-hidden bg-black/5 dark:bg-black/40 border border-zinc-200/20 flex-1 flex items-center justify-center min-h-[280px]">
+            <div className="relative w-full overflow-hidden bg-black/40 border border-zinc-700 flex-1 flex items-center justify-center min-h-[280px]">
               <iframe
                 src={activeTrack.embedUrl}
                 width="100%"
                 height={activeTrack.height}
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; gyroscope"
-                className="rounded-2xl block transition-all"
+                className="block transition-all"
                 style={{ border: 0 }}
                 loading="lazy"
               ></iframe>
             </div>
           </div>
 
-          {/* Right Column: Platform Links & Artist Details (md:col-span-5) */}
-          <div className="md:col-span-5 p-6 md:p-8 rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/40 dark:bg-[#0f0f11]/40 backdrop-blur-xs flex flex-col justify-between transition-colors duration-600 gap-6">
+          {/* Right Column: Artist Details */}
+          <div className={`md:col-span-5 p-6 md:p-8 flex flex-col justify-between transition-colors duration-600 gap-6 ${
+            is80sVibe
+              ? "pixel-card bg-white dark:bg-[#131625] border-3 border-zinc-900 dark:border-cyan-400 shadow-[5px_5px_0px_#121218] dark:shadow-[5px_5px_0px_#00f0ff] crt-scanlines"
+              : "rounded-3xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/40 dark:bg-[#0f0f11]/40 backdrop-blur-xs"
+          }`}>
             <div>
-              <div className="flex items-center gap-2 mb-4 text-zinc-400">
+              <div className="flex items-center gap-2 mb-4 text-zinc-500">
                 <Music className="h-4 w-4" />
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                   Artist Profile
                 </span>
               </div>
@@ -164,13 +197,13 @@ export default function MusicPlayer() {
                 Published Indie Releases
               </h3>
 
-              <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+              <p className="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed font-normal">
                 Writing heartfelt indie-ambient tracks and releasing original singles across major global networks. Listen directly on your preferred streaming service.
               </p>
             </div>
 
             <div className="space-y-4">
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 block">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 block">
                 Direct Platform Streaming
               </span>
 
@@ -180,8 +213,16 @@ export default function MusicPlayer() {
                   return (
                     <button
                       key={link.name}
-                      onClick={() => window.open(link.url, "_blank", "noopener,noreferrer")}
-                      className={`flex items-center justify-between py-3 px-4 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs font-mono font-semibold transition-all group cursor-pointer ${link.color}`}
+                      onClick={() => {
+                        if (is80sVibe) play8BitClick();
+                        window.open(link.url, "_blank", "noopener,noreferrer");
+                      }}
+                      onMouseEnter={() => is80sVibe && play8BitHover()}
+                      className={`flex items-center justify-between py-3 px-4 text-xs font-mono font-semibold transition-all group cursor-pointer ${
+                        is80sVibe
+                          ? "border-2 border-zinc-900 dark:border-cyan-400 bg-zinc-100 dark:bg-zinc-900 text-zinc-900 dark:text-cyan-400 shadow-[3px_3px_0px_#121218]"
+                          : `rounded-xl border border-zinc-200 dark:border-zinc-800 ${link.color}`
+                      }`}
                     >
                       <div className="flex items-center gap-2.5">
                         <LinkIcon className="h-4 w-4" />
@@ -195,7 +236,6 @@ export default function MusicPlayer() {
             </div>
           </div>
         </div>
-
       </div>
     </section>
   );

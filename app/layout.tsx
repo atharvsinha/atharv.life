@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Mono, Pixelify_Sans } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -9,6 +9,17 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const spaceMono = Space_Mono({
+  weight: ["400", "700"],
+  variable: "--font-pixel",
+  subsets: ["latin"],
+});
+
+const pixelifySans = Pixelify_Sans({
+  variable: "--font-pixel-sub",
   subsets: ["latin"],
 });
 
@@ -41,7 +52,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${spaceMono.variable} ${pixelifySans.variable} h-full antialiased`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
@@ -51,13 +62,23 @@ export default function RootLayout({
             __html: `
               (function() {
                 try {
-                  var theme = localStorage.getItem('theme');
+                  var theme = localStorage.getItem('theme') || 'dark';
+                  var vibe = localStorage.getItem('vibe') || 'modern';
+                  
                   if (theme === 'light') {
                     document.documentElement.classList.add('light');
                     document.documentElement.classList.remove('dark');
                   } else {
                     document.documentElement.classList.add('dark');
                     document.documentElement.classList.remove('light');
+                  }
+
+                  if (vibe === 'modern') {
+                    document.documentElement.classList.add('vibe-modern');
+                    document.documentElement.classList.remove('vibe-80s');
+                  } else {
+                    document.documentElement.classList.add('vibe-80s');
+                    document.documentElement.classList.remove('vibe-modern');
                   }
                 } catch (e) {}
               })();
@@ -69,3 +90,4 @@ export default function RootLayout({
     </html>
   );
 }
+

@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ComponentType } from "react";
+import { useState, useEffect, type ComponentType } from "react";
 import { Cpu, Layers, GitBranch } from "lucide-react";
+import { play8BitClick, play8BitHover } from "../lib/audio";
 
 type Skill = {
   name: string;
@@ -18,9 +19,6 @@ type SkillCategory = {
 };
 
 const docUrls: Record<string, string> = {
-  // Systems & Reasoning
-  "CoT / ReAct": "https://arxiv.org/abs/2210.03629",
-
   // Full-Stack
   "Next.js (App Router)": "https://nextjs.org/docs",
   "React / TS": "https://react.dev/",
@@ -37,7 +35,8 @@ const docUrls: Record<string, string> = {
   "GitHub Actions": "https://docs.github.com/en/actions",
   "RabbitMQ & SQS": "https://www.rabbitmq.com/documentation.html",
   "Amazon DynamoDB / S3": "https://aws.amazon.com/dynamodb/",
-  // Tooling & Collaboration
+
+  // Tooling
   "Cursor / Antigravity": "https://www.cursor.com/",
   "Storybook": "https://storybook.js.org/docs",
   "Async Distributed Collab": "https://about.gitlab.com/company/culture/all-remote/guide/",
@@ -45,8 +44,6 @@ const docUrls: Record<string, string> = {
   "Git & Version Control": "https://git-scm.com/doc",
   "Slack API": "https://api.slack.com/docs"
 };
-
-
 
 const skillCategories: SkillCategory[] = [
   {
@@ -78,7 +75,6 @@ const skillCategories: SkillCategory[] = [
       { name: "GitHub Actions", context: "Authored rigid CI/CD checkflows, verifying testing coverage." },
       { name: "RabbitMQ & SQS", context: "Engineered robust event message systems for async processing." },
       { name: "Amazon DynamoDB / S3", context: "Maintained massive form repositories and state maps." },
-
     ],
   },
   {
@@ -101,28 +97,37 @@ const skillCategories: SkillCategory[] = [
 
 export default function TechStack() {
   const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
+  const [is80sVibe, setIs80sVibe] = useState(false);
+
+  useEffect(() => {
+    const checkVibe = () => {
+      setIs80sVibe(document.documentElement.classList.contains("vibe-80s"));
+    };
+    checkVibe();
+
+    const observer = new MutationObserver(checkVibe);
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="skills" className="py-24 px-6 bg-zinc-50/50 dark:bg-zinc-950/20 relative transition-colors duration-600">
-      {/* Ambient colorful background auras */}
-      <div className="absolute top-1/4 left-[5%] w-[450px] h-[450px] rounded-full bg-indigo-500/12 dark:bg-indigo-500/8 blur-[120px] pointer-events-none -z-10"></div>
-      <div className="absolute bottom-1/4 right-[5%] w-[450px] h-[450px] rounded-full bg-teal-500/10 dark:bg-teal-500/6 blur-[120px] pointer-events-none -z-10"></div>
-
+    <section id="skills" className="py-24 px-6 relative transition-colors duration-600">
       <div className="max-w-6xl mx-auto">
-
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="max-w-xl">
             <div className="flex items-center gap-2 mb-3">
               <span className="h-px w-8 bg-zinc-400 dark:bg-zinc-700"></span>
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-600 dark:text-zinc-400">
                 Core Competence
               </span>
             </div>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-              Skills
+            <h2 className={`text-3xl md:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 ${
+              is80sVibe ? "font-pixel text-2xl md:text-3xl lg:text-4xl text-pink-700 dark:text-cyan-400 drop-shadow-[2px_2px_0px_rgba(0,0,0,0.15)]" : ""
+            }`}>
+              Skills Matrix
             </h2>
-            <p className="mt-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="mt-4 text-zinc-700 dark:text-zinc-300 leading-relaxed">
               A full-stack toolkit for building and scaling production systems — frontend to cloud infrastructure, with integrations and automation where they solve real problems.
             </p>
           </div>
@@ -135,23 +140,28 @@ export default function TechStack() {
             return (
               <div
                 key={category.id}
-                className={`group relative p-8 rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/40 dark:bg-[#0f0f11]/40 backdrop-blur-xs transition-all duration-500 ${category.glowColor}`}
+                className={`group relative p-8 transition-all duration-300 ${
+                  is80sVibe
+                    ? "pixel-card bg-white dark:bg-[#131625] border-3 border-zinc-900 dark:border-cyan-400 shadow-[5px_5px_0px_#121218] dark:shadow-[5px_5px_0px_#00f0ff]"
+                    : `rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-white/40 dark:bg-[#0f0f11]/40 backdrop-blur-xs ${category.glowColor}`
+                }`}
               >
-                {/* Accent Line top-right */}
-                <div className="absolute top-4 right-4 text-zinc-300 dark:text-zinc-700 opacity-60 transition-transform group-hover:scale-110 group-hover:text-zinc-400">
-                  <Icon className="h-5 w-5" />
-                </div>
-
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="h-8 w-8 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50 flex items-center justify-center text-zinc-800 dark:text-zinc-200">
+                  <div className={`h-8 w-8 flex items-center justify-center ${
+                    is80sVibe
+                      ? "border-2 border-zinc-900 dark:border-cyan-400 bg-pink-500/20 text-pink-700 dark:text-cyan-400"
+                      : "rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/50 dark:border-zinc-800/50 text-zinc-800 dark:text-zinc-200"
+                  }`}>
                     <Icon className="h-4 w-4" />
                   </div>
-                  <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
+                  <h3 className={`text-lg font-bold ${
+                    is80sVibe ? "font-mono text-base sm:text-lg text-purple-900 dark:text-yellow-300 font-bold uppercase tracking-wider" : "text-zinc-900 dark:text-zinc-50"
+                  }`}>
                     {category.title}
                   </h3>
                 </div>
 
-                <p className="text-sm text-zinc-600 dark:text-zinc-400 mb-6 leading-relaxed">
+                <p className="text-sm text-zinc-700 dark:text-zinc-300 mb-6 leading-relaxed">
                   {category.description}
                 </p>
 
@@ -162,9 +172,18 @@ export default function TechStack() {
                     const docUrl = docUrls[skill.name];
                     const isClickable = docUrl && skill.name !== "Async Distributed Collab";
 
-                    const badgeClass = isHovered
+                    const badgeClass = is80sVibe
+                      ? isHovered
+                        ? "bg-pink-600 text-white dark:bg-cyan-400 dark:text-black border-2 border-zinc-900 font-mono text-xs sm:text-sm shadow-[2px_2px_0px_#121218] font-bold uppercase tracking-wider"
+                        : "bg-zinc-100 dark:bg-zinc-900 border-2 border-zinc-900 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-mono text-xs sm:text-sm font-semibold shadow-[1px_1px_0px_#121218] uppercase tracking-wider"
+                      : isHovered
                       ? "bg-white/80 dark:bg-zinc-900/80 border-zinc-300 dark:border-zinc-700 text-zinc-900 dark:text-zinc-100 font-semibold"
                       : "bg-white/45 dark:bg-zinc-900/35 border-zinc-200/80 dark:border-zinc-800/80 text-zinc-650 dark:text-zinc-300";
+
+                    const handleHover = (name: string | null) => {
+                      setHoveredSkill(name);
+                      if (name && is80sVibe) play8BitHover();
+                    };
 
                     if (isClickable) {
                       return (
@@ -173,13 +192,17 @@ export default function TechStack() {
                           href={docUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          onMouseEnter={() => setHoveredSkill(skill.name)}
-                          onMouseLeave={() => setHoveredSkill(null)}
-                          className={`text-xs px-3 py-1.5 rounded-lg border transition-all duration-350 flex items-center select-none cursor-pointer ${badgeClass}`}
+                          onMouseEnter={() => handleHover(skill.name)}
+                          onMouseLeave={() => handleHover(null)}
+                          onClick={() => is80sVibe && play8BitClick()}
+                          className={`text-xs px-3 py-1.5 transition-all duration-150 flex items-center select-none cursor-pointer ${badgeClass} ${
+                            !is80sVibe ? "rounded-lg border" : ""
+                          }`}
                         >
                           <span>{skill.name}</span>
-                          <span className={`h-1.5 w-1.5 rounded-full bg-blue-500 dark:bg-blue-400 ml-1.5 transition-all duration-300 ease-out shadow-[0_0_8px_rgba(59,130,246,0.6)] ${isHovered ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-50 pointer-events-none"
-                            }`}></span>
+                          <span className={`h-1.5 w-1.5 rounded-full bg-blue-500 dark:bg-blue-400 ml-1.5 transition-all ${
+                            isHovered ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-50"
+                          }`}></span>
                         </a>
                       );
                     }
@@ -187,13 +210,16 @@ export default function TechStack() {
                     return (
                       <span
                         key={skill.name}
-                        onMouseEnter={() => setHoveredSkill(skill.name)}
-                        onMouseLeave={() => setHoveredSkill(null)}
-                        className={`text-xs px-3 py-1.5 rounded-lg border transition-all duration-350 flex items-center select-none cursor-default ${badgeClass}`}
+                        onMouseEnter={() => handleHover(skill.name)}
+                        onMouseLeave={() => handleHover(null)}
+                        className={`text-xs px-3 py-1.5 transition-all duration-150 flex items-center select-none cursor-default ${badgeClass} ${
+                          !is80sVibe ? "rounded-lg border" : ""
+                        }`}
                       >
                         <span>{skill.name}</span>
-                        <span className={`h-1.5 w-1.5 rounded-full bg-blue-500 dark:bg-blue-400 ml-1.5 transition-all duration-300 ease-out shadow-[0_0_8px_rgba(59,130,246,0.6)] ${isHovered ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-50 pointer-events-none"
-                          }`}></span>
+                        <span className={`h-1.5 w-1.5 rounded-full bg-blue-500 dark:bg-blue-400 ml-1.5 transition-all ${
+                          isHovered ? "opacity-100 scale-100 animate-pulse" : "opacity-0 scale-50"
+                        }`}></span>
                       </span>
                     );
                   })}
@@ -202,7 +228,6 @@ export default function TechStack() {
             );
           })}
         </div>
-
       </div>
     </section>
   );
