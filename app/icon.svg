@@ -1,14 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-  <rect width="36" height="36" rx="8" fill="#09090b"/>
-  <text
-    x="18"
-    y="18"
-    font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Inter', 'Montserrat', 'Impact', sans-serif"
-    font-size="22"
-    font-weight="900"
-    text-anchor="middle"
-    dominant-baseline="central"
-    fill="white"
-    letter-spacing="-1"
-  >AS</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#f5efe2"/>
+  <circle cx="44" cy="20" r="8" fill="#e2ae32"/>
+  <path d="M6 48 22 22l9 13 7-9 20 22z" fill="#2e4a3c"/>
+  <path d="M19 27l3-5 3 4.5" fill="none" stroke="#fbf8f1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 50c8-4 16-4 24 0s16 4 24 0 12-4 16-2v16H0z" fill="#138f8a"/>
 </svg>
