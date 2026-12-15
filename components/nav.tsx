@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MAILTO } from "../lib/content";
+import ThemeToggle from "./theme-toggle";
 
 const items = [
   { href: "/#experience", label: "Experience" },
@@ -36,15 +37,16 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             href="/resume"
-            className="rounded-full border border-ink/20 px-4 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-ink transition-colors hover:border-ink hover:bg-snow"
+            className="hidden rounded-full border border-ink/20 px-4 py-1.5 sm:inline-block font-mono text-xs uppercase tracking-[0.15em] text-ink transition-colors hover:border-ink hover:bg-snow"
           >
             Resume
           </Link>
           <a
             href={MAILTO}
-            className="rounded-full bg-ink px-4 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-snow transition-colors hover:bg-lagoon-deep"
+            className="rounded-full bg-ink px-4 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-paper transition-colors hover:bg-lagoon-deep"
           >
             Email me
           </a>

@@ -12,14 +12,16 @@ export const profile = {
   title: "Senior Full-Stack Engineer",
   location: "Remote from India",
   timezone: "UTC+5:30",
-  overlap: "Overlaps US mornings",
+  overlap: "Open to teams worldwide",
   lede: "I make slow, fragile systems fast and reliable, then own them in production.",
   summary:
     "5+ years shipping B2B SaaS and consumer products in TypeScript, React, Node.js, Python and PostgreSQL, 4+ of them remote with US and UK teams.",
+  reach:
+    "UTC+5:30 sits between Europe and Asia-Pacific: easy overlap with Dubai, Singapore, Tokyo and Sydney, and with US mornings.",
   offClock:
     "Off the clock I'm an indie singer-songwriter and a PADI Advanced Open Water diver, usually somewhere between the mountains and the sea.",
   description:
-    "Atharv Sinha is a senior full-stack engineer working remotely from India (UTC+5:30) with US and UK teams. 5+ years in TypeScript, React, Node.js, Python and PostgreSQL, owning B2B SaaS and consumer products from schema to production.",
+    "Atharv Sinha is a senior full-stack engineer working remotely from India (UTC+5:30), open to remote roles with teams worldwide. 5+ years in TypeScript, React, Node.js, Python and PostgreSQL, owning B2B SaaS and consumer products from schema to production.",
 };
 
 export const links = {
@@ -72,6 +74,7 @@ export type Role = {
   period: string;
   location: string;
   about: string;
+  highlight: { value: string; label: string };
   bullets: string[];
   stack: string[];
   caseStudy?: CaseStudy;
@@ -94,6 +97,7 @@ export const contractRoles: Role[] = [
     period: "Sep 2026 – Present",
     location: "Remote",
     about: "Social app from a San Francisco founding team of under 10 people. I owned the backend.",
+    highlight: { value: "87%", label: "faster recommendations at p50" },
     bullets: [
       "Cut p50 latency 87% on recommendations (2.9s → 0.4s) and 75% on user search (1.6s → 0.4s).",
       "Took statement-timeout errors from 163 in three days to zero over the next eight weeks.",
@@ -129,6 +133,7 @@ export const contractRoles: Role[] = [
     period: "Jul – Aug 2026",
     location: "Remote",
     about: "AI content platform for a client under NDA. A solo build.",
+    highlight: { value: "Solo", label: "end-to-end build" },
     bullets: [
       "Built it end to end: a Next.js intake, a FastAPI backend with a pgvector knowledge base and Perplexity research, LangSmith tracing, and a Slack review step that publishes to Google Docs.",
     ],
@@ -143,6 +148,7 @@ export const contractRoles: Role[] = [
     period: "Oct 2024 – Jan 2026",
     location: "Remote",
     about: "AI evaluation work for Turing's enterprise clients.",
+    highlight: { value: "99%", label: "client-rated accuracy, highest of any pod" },
     bullets: [
       "Made Pod Lead within weeks and led 4–6 engineers across time zones to 99% client-rated accuracy, the highest of any pod. Two of the engineers I mentored became leads.",
       "Wrote SQL outcome verifiers, seeded test databases and MCP tool definitions inside an agent evaluation harness, and diagnosed tool-use failures.",
@@ -158,6 +164,7 @@ export const contractRoles: Role[] = [
     period: "Jun – Aug 2024",
     location: "Remote",
     about: "Construction-tech platform for foremen, workers and planners, built by a team across the US, EU and APAC.",
+    highlight: { value: "8 → 2", label: "clicks on a common task" },
     bullets: [
       "Rebuilt a static Gantt timeline into an interactive React and React Query flow, taking a common task from 8 clicks to 2.",
       "Cut Go API latency 50%, moving objectives into their own table with SQL migrations.",
@@ -177,6 +184,7 @@ export const fullTimeRoles: Role[] = [
     period: "Aug 2023 – Jun 2024",
     location: "Bangalore",
     about: "Multi-tenant workers' compensation quoting SaaS for US PEOs.",
+    highlight: { value: "20–30s", label: "quotes, down from 2–3 minutes" },
     bullets: [
       "Replaced a 2–3 minute blocking quote screen with a 20–30 second background flow and in-app notification, by co-designing the split of a monolithic calculation engine (about 46 US state-regulated formulas) into its own service.",
       "Built plug-and-play onboarding, one base app with per-client toggles. Client onboarding went from 2 months to 2 weeks, and 5 new clients signed on it.",
@@ -218,6 +226,7 @@ export const fullTimeRoles: Role[] = [
     period: "Oct 2022 – May 2023",
     location: "Remote",
     about: "UK digital identity company: identity verification, age estimation and eSignatures for B2B platforms.",
+    highlight: { value: "15+", label: "production integrations in 7 months" },
     bullets: [
       "As the sole developer working on integrations, shipped 15+ production integrations in 7 months, connecting Yoti IDV and eSign to Salesforce, HubSpot, Dynamics 365, Rippling, BambooHR, Stripe and more.",
       "Built 10+ workflows chaining up to 7 SaaS products, cutting manual processing 50–70%, and refined them on customer calls, including with banks.",
@@ -248,6 +257,7 @@ export const fullTimeRoles: Role[] = [
     period: "Jan 2021 – Jun 2022",
     location: "Remote",
     about: "Edtech startup running live guitar, chess and dance classes. My first job.",
+    highlight: { value: "100+", label: "students in live classes" },
     bullets: [
       "Built live classes on Agora RTC for 100+ students, with WebSocket widgets: a shared canvas, a chess board and a guitar tuner.",
       "Built a video upload pipeline on S3 and Lambda, and did Python data work for the founders' product research.",
