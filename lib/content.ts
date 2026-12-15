@@ -111,7 +111,6 @@ export const contractRoles: Role[] = [
         "Replaced a visibility function that made around 15 nested calls per row with a single flat query, so per-row visibility checks stopped dominating query time.",
         "Moved the API onto a shared connection pool.",
         "Tested several models for topic tagging on real posts before picking one, instead of defaulting to the biggest.",
-        "Led the same-night recovery from a production data-loss incident, with a point-in-time restore in under 3 hours.",
       ],
       results: [
         "Recommendations 2.9s → 0.4s p50 (87% faster). User search 1.6s → 0.4s (75% faster).",
