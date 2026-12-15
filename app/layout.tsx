@@ -118,6 +118,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
+        {/* Liquid glass refraction: a soft turbulence warps what sits behind glass */}
+        <svg aria-hidden width="0" height="0" className="absolute">
+          <filter id="lg-distort" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
+            <feGaussianBlur in="noise" stdDeviation="2.5" result="soft" />
+            <feDisplacementMap in="SourceGraphic" in2="soft" scale="20" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
         {children}
       </body>
     </html>

@@ -20,7 +20,7 @@ export default function Hero() {
       <Sun className="day-only pointer-events-none absolute right-[8%] top-14 hidden h-40 w-40 opacity-80 md:block" />
       <Moon className="night-only pointer-events-none absolute right-[5%] top-6 hidden h-52 w-52 md:block" />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:grid-cols-12 md:px-8 md:pb-24 md:pt-20">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-28 md:grid-cols-12 md:px-8 md:pb-24 md:pt-36">
         <div className="md:col-span-7">
           <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.2em] text-lagoon-deep">
             <span className="inline-flex items-center gap-1.5">
@@ -57,25 +57,25 @@ export default function Hero() {
           <div className="rise mt-9 flex flex-wrap items-center gap-3 [animation-delay:280ms]">
             <a
               href={MAILTO}
-              className="group inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 font-mono text-sm uppercase tracking-[0.14em] text-snow shadow-[0_6px_0_-1px_var(--color-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0.5"
+              className="glass-tinted glass-press group inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-sm uppercase tracking-[0.14em] text-snow"
             >
               Email me
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
             </a>
             <Link
               href="/resume"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-ink px-6 py-2.5 font-mono text-sm uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink hover:text-snow"
+              className="glass glass-press inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-sm uppercase tracking-[0.14em] text-ink"
             >
               <FileText className="h-4 w-4" aria-hidden />
               Resume
             </Link>
-            <div className="ml-1 flex items-center gap-1">
+            <div className="ml-1 flex items-center gap-2">
               <a
                 href={links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="rounded-full p-2.5 text-ink-soft transition-colors hover:bg-snow hover:text-ink"
+                className="glass-clear glass-press grid h-11 w-11 place-items-center rounded-full text-ink-soft hover:text-ink"
               >
                 <LinkedinIcon className="h-5 w-5" />
               </a>
@@ -84,7 +84,7 @@ export default function Hero() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="rounded-full p-2.5 text-ink-soft transition-colors hover:bg-snow hover:text-ink"
+                className="glass-clear glass-press grid h-11 w-11 place-items-center rounded-full text-ink-soft hover:text-ink"
               >
                 <GithubIcon className="h-5 w-5" />
               </a>
@@ -111,7 +111,7 @@ export default function Hero() {
           </div>
           <div
             aria-hidden
-            className="postmark absolute -left-7 -top-7 flex h-24 w-24 -rotate-12 flex-col items-center justify-center bg-paper/80 text-center font-mono text-[9px] uppercase leading-tight tracking-[0.15em] text-lagoon-deep backdrop-blur-sm"
+            className="glass absolute -left-7 -top-7 flex h-24 w-24 -rotate-12 flex-col items-center justify-center rounded-full text-center font-mono text-[9px] uppercase leading-tight tracking-[0.15em] text-lagoon-deep"
           >
             <span>Remote</span>
             <span className="my-0.5 text-[13px] font-medium">IST</span>

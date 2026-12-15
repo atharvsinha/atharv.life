@@ -84,7 +84,10 @@ function RoleEntry({ role, nested = false }: { role: Role; nested?: boolean }) {
       <div>
         <h3 id={`role-${role.id}`} className="font-display text-2xl font-semibold text-ink md:text-[1.7rem]">
           {role.company}
-          <span className="block font-sans text-base font-normal text-ink-soft sm:inline"> · {role.role}</span>
+          <span className="block font-sans text-base font-normal text-ink-soft sm:inline">
+            <span className="hidden sm:inline"> · </span>
+            {role.role}
+          </span>
         </h3>
         <p className="mt-1.5 italic text-ink-soft">{role.about}</p>
         <ul className="mt-4 space-y-2.5">
@@ -100,7 +103,7 @@ function RoleEntry({ role, nested = false }: { role: Role; nested?: boolean }) {
             {role.stack.map((s) => (
               <li
                 key={s}
-                className="rounded-full border border-ink/15 bg-paper/60 px-2.5 py-0.5 font-mono text-[11px] text-ink-soft"
+                className="glass-clear rounded-full px-2.5 py-0.5 font-mono text-[11px] text-ink-soft"
               >
                 {s}
               </li>
@@ -118,7 +121,7 @@ function RoleEntry({ role, nested = false }: { role: Role; nested?: boolean }) {
 }
 
 const card =
-  "group/card relative overflow-hidden rounded-md border border-ink/12 bg-[var(--card-glass)] p-6 backdrop-blur-md transition-[transform,box-shadow] duration-300 shadow-[6px_6px_0_0_var(--card-offset)] hover:-translate-y-1 hover:shadow-[10px_10px_0_0_var(--card-offset)] md:p-9";
+  "material group/card relative overflow-hidden rounded-[28px] p-6 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.3,1.3,0.5,1)] hover:-translate-y-1 md:p-9";
 
 const accentBar =
   "pointer-events-none absolute inset-y-0 left-0 w-1.5 bg-gradient-to-b from-lagoon via-sun to-coral opacity-80";

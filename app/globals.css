@@ -285,8 +285,9 @@ dialog.case-study {
   color: inherit;
 }
 dialog.case-study::backdrop {
-  background: rgb(7 16 41 / 0.6);
-  backdrop-filter: blur(3px);
+  /* A light dimming layer, so the glass panel stays legible */
+  background: rgb(7 16 41 / 0.32);
+  backdrop-filter: blur(2px) saturate(120%);
 }
 dialog.case-study[open] {
   animation: rise 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -302,4 +303,163 @@ dialog.case-study[open] {
   --coral: #c0532f;
   --lagoon-deep: #1d4f8c;
   filter: drop-shadow(0 12px 24px rgb(0 0 0 / 0.45));
+}
+
+@layer components {
+/* ───────────────────────── Liquid glass ─────────────────────────
+   Follows Apple's Liquid Glass guidance, adapted for the web:
+   - Glass is the control layer (nav, buttons, toggles, dialogs) floating
+     above content; content cards use a calmer frosted material.
+   - Two layers per surface:
+       ::before  the lens: blur + saturation, plus real refraction in
+                 Chromium (SVG displacement, #lg-distort). It is oversized
+                 and clipped, so bent edges never pull in empty pixels.
+       ::after   the tint and a specular rim, drawn on top, undistorted.
+   - Tints keep text at WCAG contrast; prefers-reduced-transparency and
+     prefers-contrast fall back to solid surfaces. */
+
+:root {
+  --glass-tint: rgb(255 255 255 / 0.34);
+  --glass-tint-thick: rgb(251 248 241 / 0.8);
+  --glass-tint-clear: rgb(255 255 255 / 0.16);
+  --glass-rim-hi: rgb(255 255 255 / 0.95);
+  --glass-rim-lo: rgb(255 255 255 / 0.25);
+  --glass-shadow: 0 10px 30px -10px rgb(28 42 49 / 0.28), 0 2px 6px -2px rgb(28 42 49 / 0.12);
+  --glass-inner: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 -1px 0 rgb(255 255 255 / 0.2);
+}
+[data-theme="night"] {
+  --glass-tint: rgb(28 48 104 / 0.38);
+  --glass-tint-thick: rgb(15 30 70 / 0.84);
+  --glass-tint-clear: rgb(120 160 230 / 0.12);
+  --glass-rim-hi: rgb(190 215 255 / 0.75);
+  --glass-rim-lo: rgb(190 215 255 / 0.12);
+  --glass-shadow: 0 12px 34px -10px rgb(0 0 0 / 0.6), 0 2px 8px -2px rgb(0 0 0 / 0.35);
+  --glass-inner: inset 0 1px 0 rgb(200 220 255 / 0.35), inset 0 -1px 0 rgb(200 220 255 / 0.08);
+}
+
+.glass,
+.glass-thick,
+.glass-clear,
+.glass-tinted,
+.glass-dark {
+  --_tint: var(--glass-tint);
+  --_blur: 14px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: transparent;
+  box-shadow: var(--glass-shadow), var(--glass-inner);
+}
+.glass-thick { --_tint: var(--glass-tint-thick); --_blur: 28px; }
+.glass-clear { --_tint: var(--glass-tint-clear); --_blur: 6px; box-shadow: var(--glass-inner); }
+.glass-tinted { --_tint: color-mix(in oklab, var(--coral) 90%, transparent); }
+.glass-dark {
+  --_tint: rgb(246 239 220 / 0.08);
+  --glass-rim-hi: rgb(246 239 220 / 0.7);
+  --glass-rim-lo: rgb(246 239 220 / 0.12);
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(246 239 220 / 0.3);
+}
+
+/* Layer 1: the lens */
+.glass::before,
+.glass-thick::before,
+.glass-clear::before,
+.glass-tinted::before,
+.glass-dark::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  z-index: -2;
+  -webkit-backdrop-filter: blur(var(--_blur)) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(var(--_blur)) saturate(180%) brightness(1.04);
+  pointer-events: none;
+}
+[data-glass="refract"] .glass::before,
+[data-glass="refract"] .glass-thick::before,
+[data-glass="refract"] .glass-dark::before {
+  filter: url(#lg-distort);
+}
+
+/* Glass inside glass shares its container's lens (like Apple's
+   GlassEffectContainer): nested pieces keep tint and rim but don't
+   re-sample the page, which would leave mismatched patches. */
+:is(.glass, .glass-thick, .glass-dark, .glass-clear) :is(.glass, .glass-clear, .glass-tinted, .glass-dark)::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  filter: none;
+}
+
+/* Layer 2: tint plus a specular rim, brighter where light hits */
+.glass::after,
+.glass-thick::after,
+.glass-clear::after,
+.glass-tinted::after,
+.glass-dark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--_tint), var(--_tint)) padding-box,
+    linear-gradient(
+        135deg,
+        var(--glass-rim-hi) 0%,
+        var(--glass-rim-lo) 30%,
+        transparent 55%,
+        var(--glass-rim-lo) 80%,
+        var(--glass-rim-hi) 100%
+      )
+      border-box;
+  pointer-events: none;
+}
+
+/* Interactive glass: a little press and lift, like a droplet */
+.glass-press {
+  transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), box-shadow 0.25s ease;
+}
+.glass-press:hover {
+  transform: translateY(-1px) scale(1.02);
+}
+.glass-press:active {
+  transform: scale(0.96);
+}
+
+/* Content material: frosted, calmer, no refraction (cards on content) */
+.material {
+  position: relative;
+  background: color-mix(in oklab, var(--surface) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: inset 0 1px 0 var(--glass-rim-lo), var(--glass-shadow);
+  border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+}
+
+/* Accessibility fallbacks */
+@media (prefers-reduced-transparency: reduce) {
+  .glass, .glass-clear { --_tint: var(--surface); }
+  .glass-thick { --_tint: var(--paper); }
+  .glass-tinted { --_tint: var(--coral); }
+  .glass-dark { --_tint: #13212a; }
+  .glass::before,
+  .glass-thick::before,
+  .glass-clear::before,
+  .glass-tinted::before,
+  .glass-dark::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    filter: none !important;
+  }
+  .material {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass, .glass-clear { --_tint: var(--surface); }
+  .glass-thick { --_tint: var(--paper); }
+  .glass, .glass-thick, .glass-clear { outline: 1px solid var(--ink); }
+}
 }

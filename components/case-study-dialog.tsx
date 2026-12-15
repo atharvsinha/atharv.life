@@ -22,7 +22,7 @@ export default function CaseStudyDialog({
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className="group inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.18em] text-lagoon-deep underline decoration-lagoon/40 decoration-2 underline-offset-4 transition-colors hover:text-coral hover:decoration-coral"
+        className="glass glass-press group inline-flex items-center gap-1.5 rounded-full px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] text-lagoon-deep"
       >
         The full story
         <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
@@ -36,8 +36,8 @@ export default function CaseStudyDialog({
           if (e.target === ref.current) ref.current?.close();
         }}
       >
-        <div className="flex max-h-[min(88vh,920px)] flex-col overflow-hidden rounded-sm border border-ink/15 bg-snow shadow-2xl">
-          <div className="flex items-start justify-between gap-4 border-b border-dashed border-ink/20 bg-paper px-6 py-5 md:px-8">
+        <div className="glass-thick flex max-h-[min(88vh,920px)] flex-col overflow-hidden rounded-[28px]">
+          <div className="flex items-start justify-between gap-4 border-b border-ink/10 px-6 pb-5 pt-6 md:px-8">
             <div>
               <p className="font-mono text-[11px] uppercase tracking-[0.25em] text-coral">Case study</p>
               <h3 id={titleId} className="mt-1 font-display text-2xl font-semibold text-ink md:text-3xl">
@@ -49,9 +49,9 @@ export default function CaseStudyDialog({
               type="button"
               onClick={() => ref.current?.close()}
               aria-label="Close case study"
-              className="rounded-full p-2 text-ink-soft transition-colors hover:bg-paper-deep hover:text-ink"
+              className="glass glass-press grid h-9 w-9 shrink-0 place-items-center rounded-full text-ink-soft hover:text-ink"
             >
-              <X className="h-5 w-5" aria-hidden />
+              <X className="h-4 w-4" aria-hidden />
             </button>
           </div>
           <div className="overflow-y-auto px-6 py-7 md:px-8">{children}</div>
