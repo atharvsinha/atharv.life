@@ -1,28 +1,34 @@
 # atharv.life
 
-Live at: [atharv.life](https://atharv.life)
+Live at [atharv.life](https://atharv.life). Portfolio of Atharv Sinha, Senior Full-Stack Engineer, remote from India.
 
-Personal portfolio of Atharv Sinha — Senior Full-Stack Software Engineer & Technical Pod Lead, Indie Musician, Scuba Diver, and Traveller.
+## Editing content
+
+Every word on the site lives in `lib/content.ts`. It must match the master resume in
+`public/Atharv_Sinha_Resume.pdf`. Don't add numbers that aren't on the resume.
+
+When content changes, bump `lastModified` in `app/sitemap.ts`.
 
 ## Stack
 
-- **Framework** — Next.js 16 (App Router, Turbopack)
-- **Language** — TypeScript + React 19
-- **Styling** — Tailwind CSS v4
-- **Animation** — Framer Motion
-- **Icons** — Lucide React + Simple Icons (brand marks)
-- **Fonts** — Geist Sans & Geist Mono (via `next/font`)
-- **Deployment** — Vercel
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS v4
+- Fonts: Fraunces, Jost, DM Mono (via `next/font`)
+- Fully static: every route is prerendered
 
-## Features
+## SEO
 
-- Persona switcher (Software Engineer · Indie Musician · Scuba Diver · Traveller)
-- Interactive resume & experience timeline
-- Embedded music player (Spotify · Apple Music · YouTube)
-- Photo gallery — travels & human side
-- Dark / light mode with zero FOUC
-- Fully responsive (mobile → iPad → desktop)
-- Static pre-render — served from Vercel's global CDN edge
+- Metadata, canonical URLs and Open Graph in `app/layout.tsx` and `app/resume/page.tsx`
+- JSON-LD (`WebSite`, `ProfilePage`, `Person`) in `app/layout.tsx`
+- Generated social card: `app/opengraph-image.tsx` (portrait from `assets/og-portrait.jpg`)
+- `app/sitemap.ts`, `app/robots.ts`
+
+## Develop
+
+```bash
+pnpm install
+pnpm dev
+```
 
 ## License
 
