@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "Atharv Sinha, Senior Full-Stack Engineer. Remote from India, overlaps US mornings.";
+export const alt = "Atharv Sinha, Senior Full-Stack Engineer. Remote from India, open to teams worldwide.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -50,7 +50,7 @@ export default async function Image() {
             TypeScript · React · Node.js · Python · PostgreSQL
           </div>
           <div style={{ display: "flex", fontSize: 25, color: lagoon, marginTop: 10 }}>
-            Remote from India (UTC+5:30) · overlaps US mornings
+            Remote from India (UTC+5:30) · open to teams worldwide
           </div>
         </div>
 
@@ -70,7 +70,7 @@ export default async function Image() {
           <img alt="" src={photoSrc} width={300} height={380} style={{ objectFit: "cover" }} />
           <div style={{ display: "flex", justifyContent: "space-between", fontSize: 15, color: "#46565e", marginTop: 10, letterSpacing: 2 }}>
             <span>5+ YEARS</span>
-            <span style={{ color: coral }}>US · UK TEAMS</span>
+            <span style={{ color: coral }}>REMOTE, WORLDWIDE</span>
           </div>
         </div>
       </div>

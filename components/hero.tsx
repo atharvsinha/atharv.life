@@ -1,15 +1,24 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FileText, MapPin } from "lucide-react";
+import { ArrowRight, FileText, Globe2, MapPin } from "lucide-react";
 import { MAILTO, heroStats, links, profile } from "../lib/content";
 import { GithubIcon, LinkedinIcon } from "./icons";
-import { Ridge, Sun } from "./decor";
+import { DayLand, Moon, NightSky, Ridge, Sun } from "./decor";
 
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="topo pointer-events-none absolute inset-0" aria-hidden />
-      <Sun className="pointer-events-none absolute right-[8%] top-14 hidden h-40 w-40 opacity-80 md:block" />
+    <section aria-labelledby="hero-title" className="sec-hero relative overflow-hidden">
+      <DayLand />
+      <NightSky
+        stars={[
+          { top: "12%", left: "6%", size: 44 },
+          { top: "62%", left: "44%", size: 30 },
+          { top: "30%", left: "52%", size: 54 },
+          { top: "78%", left: "90%", size: 36 },
+        ]}
+      />
+      <Sun className="day-only pointer-events-none absolute right-[8%] top-14 hidden h-40 w-40 opacity-80 md:block" />
+      <Moon className="night-only pointer-events-none absolute right-[5%] top-6 hidden h-52 w-52 md:block" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-12 md:grid-cols-12 md:px-8 md:pb-24 md:pt-20">
         <div className="md:col-span-7">
@@ -39,6 +48,10 @@ export default function Hero() {
           </p>
           <p className="rise mt-3 max-w-xl text-base text-ink-soft [animation-delay:220ms] md:text-lg">
             {profile.summary}
+          </p>
+          <p className="rise mt-3 flex max-w-xl items-start gap-2 text-sm text-lagoon-deep [animation-delay:240ms]">
+            <Globe2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+            <span>{profile.reach}</span>
           </p>
 
           <div className="rise mt-9 flex flex-wrap items-center gap-3 [animation-delay:280ms]">
@@ -102,7 +115,7 @@ export default function Hero() {
           >
             <span>Remote</span>
             <span className="my-0.5 text-[13px] font-medium">IST</span>
-            <span>US · UK</span>
+            <span>Worldwide</span>
           </div>
           <figcaption className="mt-6 max-w-sm text-sm italic text-ink-soft md:ml-auto md:text-right">
             {profile.offClock}

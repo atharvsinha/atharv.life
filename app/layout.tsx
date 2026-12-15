@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Jost, DM_Mono } from "next/font/google";
 import { EMAIL, SITE_URL, education, links, profile, skills } from "../lib/content";
+import { themeScript } from "../lib/theme";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -58,8 +59,11 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5efe2",
-  colorScheme: "light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5efe2" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1533" },
+  ],
+  colorScheme: "light dark",
 };
 
 const jsonLd = {
@@ -101,7 +105,14 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${jost.variable} ${dmMono.variable} antialiased`}>
+    <html
+      lang="en"
+      className={`${fraunces.variable} ${jost.variable} ${dmMono.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="grain min-h-screen bg-paper text-ink">
         <script
           type="application/ld+json"
