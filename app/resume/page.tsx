@@ -22,26 +22,24 @@ export default function ResumePage() {
         <div className="glass pointer-events-auto flex w-full max-w-5xl items-center justify-between gap-3 rounded-full py-1.5 pl-5 pr-1.5">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.15em] text-ink-soft transition-colors hover:text-ink"
+            className="inline-flex items-center gap-2 text-[15px] text-ink-soft hover:text-ink"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden />
-            atharv.life
+            Back to atharv.life
           </Link>
-          <h1 className="hidden font-display text-lg font-semibold text-ink sm:block">
-            {profile.name} <span className="font-sans text-sm font-normal text-ink-soft">· Resume</span>
-          </h1>
+          <h1 className="hidden font-display text-xl text-ink sm:block">{profile.name}, resume</h1>
           <div className="flex items-center gap-2">
             <a
               href={RESUME_PDF}
               download="Atharv_Sinha_Resume.pdf"
-              className="glass-clear glass-press inline-flex items-center gap-2 rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-ink"
+              className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[15px] text-ink-soft hover:text-ink"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden />
-              PDF
+              <Download className="h-4 w-4" aria-hidden />
+              Download PDF
             </a>
             <a
               href={MAILTO}
-              className="glass-tinted glass-press rounded-full px-4 py-1.5 font-mono text-xs uppercase tracking-[0.15em] text-snow"
+              className="rounded-full bg-action px-4 py-2 text-[15px] font-semibold text-on-action hover:opacity-90"
             >
               Email me
             </a>
@@ -54,13 +52,13 @@ export default function ResumePage() {
           data={`${RESUME_PDF}#view=FitH`}
           type="application/pdf"
           aria-label={`${profile.name} resume (PDF)`}
-          className="min-h-[calc(100vh-4rem)] w-full flex-1 bg-snow md:min-h-[calc(100vh-8rem)] md:rounded-[28px] md:shadow-xl"
+          className="min-h-[calc(100vh-4rem)] w-full flex-1 bg-surface md:min-h-[calc(100vh-8rem)] md:rounded-lg md:border md:border-rule"
         >
           <div className="mx-auto max-w-md px-6 py-24 text-center">
             <p className="font-display text-2xl text-ink">Your browser can&apos;t show the PDF here.</p>
             <a
               href={RESUME_PDF}
-              className="glass-tinted glass-press mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-snow"
+              className="mt-6 inline-flex items-center gap-2 rounded-md bg-action px-6 py-3 text-base font-semibold text-on-action"
             >
               <Download className="h-4 w-4" aria-hidden />
               Download the resume

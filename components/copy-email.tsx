@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy } from "lucide-react";
 
 export default function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
@@ -17,10 +16,9 @@ export default function CopyEmail({ email }: { email: string }) {
           window.location.href = `mailto:${email}`;
         }
       }}
-      className="glass-dark glass-press inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-cream"
+      className="cursor-pointer rounded-md border border-on-dark/40 px-4 py-2 text-sm font-medium text-on-dark hover:bg-on-dark/10"
     >
-      {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
-      <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
+      <span aria-live="polite">{copied ? "Copied" : "Copy address"}</span>
     </button>
   );
 }

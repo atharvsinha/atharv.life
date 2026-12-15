@@ -1,122 +1,71 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { education, links, music, principles, skills, travels } from "../lib/content";
-import { AppleMusicIcon, InstagramIcon, SpotifyIcon, YoutubeIcon } from "./icons";
-import { DayLand, NightSky, SectionHeading, Swirl, Waves } from "./decor";
-
-export function Principles() {
-  return (
-    <section aria-labelledby="how-i-work" className="sec-principles relative overflow-hidden px-5 pb-20 pt-10 text-cream md:px-8 md:pb-24">
-      <NightSky stars={[{ top: "20%", left: "8%", size: 34 }, { top: "55%", left: "88%", size: 42 }]} />
-      <div className="relative mx-auto max-w-6xl">
-        <h2 id="how-i-work" className="label-rule font-mono text-xs uppercase tracking-[0.25em] text-sand">
-          How I work
-        </h2>
-        <ol className="mt-10 grid gap-10 md:grid-cols-3 md:gap-8">
-          {principles.map((p, i) => (
-            <li key={p.title} className="text-center md:px-4">
-              <span className="font-display text-5xl italic text-sun">0{i + 1}</span>
-              <h3 className="mt-3 font-display text-2xl font-semibold">{p.title}</h3>
-              <p className="mx-auto mt-3 max-w-xs text-[15px] leading-relaxed text-cream/80">{p.body}</p>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
+import { education, links, music, skills, travels } from "../lib/content";
+import { SectionHeading } from "./decor";
 
 export function Skills() {
   return (
-    <section aria-labelledby="skills" className="sec-skills relative overflow-hidden px-5 py-20 md:px-8 md:py-28">
-      <NightSky stars={[{ top: "10%", left: "90%", size: 40 }]} />
-      <DayLand />
-      <SectionHeading
-        id="skills"
-        label="Kit list"
-        title="Skills"
-        intro="What I reach for day to day. Strongest in TypeScript, Node.js, React and PostgreSQL."
-      />
-      <div className="relative mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {skills.map((s) => (
-          <div key={s.group} className="material rounded-3xl p-5">
-            <h3 className="border-b-2 border-ink pb-1.5 font-mono text-xs uppercase tracking-[0.22em] text-ink">
-              {s.group}
-            </h3>
-            <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1.5 text-[15px] text-ink-soft">
-              {s.items.map((item, i) => (
-                <li key={item}>
-                  {item}
-                  {i < s.items.length - 1 && <span aria-hidden className="ml-3 text-sun">•</span>}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
+    <section aria-labelledby="skills" className="sec-skills px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading
+          id="skills"
+          title="Skills"
+          intro="Strongest in TypeScript, Node.js, React and PostgreSQL. The rest is what I've used in production."
+        />
+        <dl className="grid gap-x-12 border-t border-rule md:grid-cols-2">
+          {skills.map((s) => (
+            <div key={s.group} className="grid grid-cols-[9rem_1fr] gap-4 border-b border-rule py-4">
+              <dt className="font-display text-lg text-ink">{s.group}</dt>
+              <dd className="text-base text-ink-soft">{s.items.join(", ")}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="mt-8 text-base text-ink-soft">
+          {education.degree}, {education.school}, {education.year}.
+        </p>
       </div>
-      <p className="relative mx-auto mt-14 max-w-5xl border-t border-dashed border-ink/20 pt-6 text-center font-mono text-xs uppercase tracking-[0.2em] text-ink-soft">
-        {education.degree} · {education.school} · {education.year}
-      </p>
     </section>
   );
 }
 
 export function Music() {
   return (
-    <section aria-labelledby="music" className="sec-music relative overflow-hidden px-5 py-20 md:px-8 md:py-28">
-      <NightSky stars={[{ top: "8%", left: "10%", size: 46 }, { top: "70%", left: "92%", size: 34 }]} />
-      <Swirl className="night-only pointer-events-none absolute left-0 top-[30%] h-48 w-full opacity-60" />
-      <SectionHeading id="music" label="Off the clock" title="Music" />
-      <div className="relative mx-auto grid max-w-5xl items-center gap-12 md:grid-cols-2">
-        <figure className="stamp mx-auto w-full max-w-md -rotate-2">
-          <div className="relative aspect-[3/2] overflow-hidden">
-            <Image
-              src="/images/music-performance.jpg"
-              alt="Atharv playing guitar and singing at a live gig"
-              fill
-              sizes="(max-width: 768px) 90vw, 440px"
-              className="object-cover"
-            />
-          </div>
-          <figcaption className="flex justify-between px-1 pt-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
-            <span>Live set</span>
-            <span className="text-coral">Bangalore</span>
-          </figcaption>
-        </figure>
-
+    <section aria-labelledby="music" className="sec-music px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto grid max-w-6xl items-start gap-12 md:grid-cols-2">
         <div>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-coral">Debut single</p>
-          <h3 className="mt-2 font-display text-4xl font-semibold italic text-ink">{music.single}</h3>
-          <p className="mt-4 text-lg leading-relaxed text-ink-soft">{music.blurb}</p>
-
+          <SectionHeading id="music" title="Music" />
+          <p className="-mt-4 text-lg text-ink-soft md:-mt-8">{music.blurb}</p>
+          <h3 className="mt-8 font-display text-2xl text-ink">{music.single}</h3>
           <iframe
             title={`${music.single} on Spotify`}
             src={music.spotifyEmbed}
             loading="lazy"
             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            className="mt-6 h-[152px] w-full rounded-xl border-0"
+            className="mt-4 h-[152px] w-full rounded-xl border-0"
           />
-
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {[
-              { href: links.spotify, label: "Spotify", Icon: SpotifyIcon },
-              { href: links.appleMusic, label: "Apple Music", Icon: AppleMusicIcon },
-              { href: links.youtube, label: "YouTube", Icon: YoutubeIcon },
-            ].map(({ href, label, Icon }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="glass glass-press inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-ink"
-                >
-                  <Icon className="h-4 w-4" />
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-4 text-base text-ink-soft">
+            Also on{" "}
+            <a href={links.appleMusic} target="_blank" rel="noopener noreferrer" className="text-link">
+              Apple Music
+            </a>{" "}
+            and{" "}
+            <a href={links.youtube} target="_blank" rel="noopener noreferrer" className="text-link">
+              YouTube
+            </a>
+            .
+          </p>
         </div>
+        <figure className="md:pt-24">
+          <div className="relative aspect-[3/2] overflow-hidden rounded-md">
+            <Image
+              src="/images/music-performance.jpg"
+              alt="Atharv playing guitar and singing at a live gig in Bangalore"
+              fill
+              sizes="(max-width: 768px) 90vw, 560px"
+              className="object-cover"
+            />
+          </div>
+          <figcaption className="mt-2 text-sm italic text-ink-soft">Playing live in Bangalore.</figcaption>
+        </figure>
       </div>
     </section>
   );
@@ -124,22 +73,18 @@ export function Music() {
 
 export function Travels() {
   return (
-    <section aria-labelledby="travels" className="relative">
-      <Waves className="h-12 md:h-16" />
-      <div className="sec-travels relative overflow-hidden px-5 pb-24 pt-10 md:px-8 md:pb-32">
-        <NightSky stars={[{ top: "4%", left: "6%", size: 52 }, { top: "40%", left: "94%", size: 38 }]} />
+    <section aria-labelledby="travels" className="sec-travels px-5 py-20 md:px-8 md:py-28">
+      <div className="mx-auto max-w-6xl">
         <SectionHeading
           id="travels"
-          label="Postcards"
           title="Travels"
-          tone="cream"
-          intro="I'm happiest when I'm moving: road trips across India, backpacking somewhere new, diving, skydiving, hiking. Always looking for the next trip."
+          intro="I'm happiest when I'm moving: road trips across India, backpacking somewhere new, diving, skydiving, hiking."
         />
-        <ul className="relative mx-auto grid max-w-6xl grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {travels.map((p, i) => (
-            <li key={p.src} className={i % 2 === 0 ? "rotate-[-1.5deg]" : "rotate-[1.5deg]"}>
-              <figure className="stamp transition-transform duration-300 hover:rotate-0 hover:scale-[1.02]">
-                <div className="relative aspect-[4/3] overflow-hidden">
+        <ul className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {travels.map((p) => (
+            <li key={p.src}>
+              <figure>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-md">
                   <Image
                     src={p.src}
                     alt={p.alt}
@@ -148,27 +93,20 @@ export function Travels() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="px-1 pt-3">
-                  {p.place && (
-                    <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-coral">{p.place}</p>
-                  )}
-                  <p className="mt-1 font-display text-[17px] italic leading-snug text-ink">{p.caption}</p>
+                <figcaption className="mt-2 text-sm text-ink-soft">
+                  {p.place && <span className="text-ink">{p.place}. </span>}
+                  {p.caption}
                 </figcaption>
               </figure>
             </li>
           ))}
         </ul>
-        <p className="relative mt-14 text-center">
-          <a
-            href={links.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="glass glass-press inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-ink"
-          >
-            <InstagramIcon className="h-4 w-4" />
-            More on @where.is.atharv
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+        <p className="mt-10 text-base text-ink-soft">
+          More photos on Instagram,{" "}
+          <a href={links.instagram} target="_blank" rel="noopener noreferrer" className="text-link">
+            @where.is.atharv
           </a>
+          .
         </p>
       </div>
     </section>

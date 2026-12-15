@@ -15,9 +15,9 @@ const items = [
 
 type Rect = { left: number; width: number } | null;
 
-// A floating Liquid Glass capsule. A glass "lens" slides under the hovered or
-// current section, the bar tightens once you scroll, and on phones the section
-// links move to a bottom tab bar within thumb reach, as on iOS.
+// A floating Liquid Glass bar. A soft highlight slides under the hovered or
+// current section, and on phones the section links move to a bottom tab bar
+// within thumb reach, as on iOS.
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
@@ -67,7 +67,7 @@ export default function Nav() {
   }, [measure]);
 
   const linkClass = (id: string) =>
-    `relative z-10 block rounded-full px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors ${
+    `relative z-10 block rounded-full px-4 py-2 text-[15px] transition-colors ${
       active === id ? "text-ink" : "text-ink-soft hover:text-ink"
     }`;
 
@@ -76,19 +76,12 @@ export default function Nav() {
       <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3 md:pt-4">
         <nav
           aria-label="Main"
-          className={`glass pointer-events-auto flex w-full items-center justify-between gap-3 rounded-full transition-[max-width,padding] duration-500 ease-[cubic-bezier(0.3,1.2,0.4,1)] ${
-            scrolled ? "max-w-[980px] py-1.5 pl-5 pr-1.5" : "max-w-6xl py-2 pl-6 pr-2"
+          className={`glass pointer-events-auto flex w-full max-w-6xl items-center justify-between gap-3 rounded-full py-1.5 pl-5 pr-1.5 transition-shadow duration-300 ${
+            scrolled ? "shadow-lg" : ""
           }`}
         >
           <Link href="/" className="flex shrink-0 items-baseline gap-2" aria-label="Atharv Sinha, home">
-            <span className="font-display text-lg font-semibold tracking-tight text-ink">Atharv Sinha</span>
-            <span
-              className={`hidden font-mono text-[10px] uppercase tracking-[0.2em] text-ink-faint transition-opacity duration-300 lg:inline ${
-                scrolled ? "opacity-0" : "opacity-100"
-              }`}
-            >
-              atharv.life
-            </span>
+            <span className="font-display text-xl text-ink">Atharv Sinha</span>
           </Link>
 
           <ul
@@ -102,9 +95,9 @@ export default function Nav() {
             {/* The sliding lens */}
             <span
               aria-hidden
-              className="glass-clear absolute top-0 h-full rounded-full transition-all duration-500 ease-[cubic-bezier(0.3,1.4,0.4,1)]"
+              className="absolute left-0 top-0 h-full rounded-full bg-ink/10 transition-[transform,opacity] duration-300 ease-out"
               style={{
-                left: lens?.left ?? 0,
+                transform: `translateX(${lens?.left ?? 0}px)`,
                 width: lens?.width ?? 0,
                 opacity: lens ? 1 : 0,
               }}
@@ -129,16 +122,10 @@ export default function Nav() {
 
           <div className="flex shrink-0 items-center gap-1.5">
             <ThemeToggle />
-            <Link
-              href="/resume"
-              className="glass-clear glass-press hidden rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-ink sm:inline-block"
-            >
+            <Link href="/resume" className="hidden rounded-full px-4 py-2 text-[15px] text-ink-soft hover:text-ink sm:inline-block">
               Resume
             </Link>
-            <a
-              href={MAILTO}
-              className="glass-tinted glass-press rounded-full px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-snow"
-            >
+            <a href={MAILTO} className="rounded-full bg-action px-4 py-2 text-[15px] font-semibold text-on-action hover:opacity-90">
               Email me
             </a>
           </div>
@@ -154,15 +141,15 @@ export default function Nav() {
         <ul ref={mobileRef} className="relative grid grid-cols-5">
           <span
             aria-hidden
-            className="glass-clear absolute top-0 h-full rounded-full transition-all duration-500 ease-[cubic-bezier(0.3,1.4,0.4,1)]"
-            style={{ left: mobileLens?.left ?? 0, width: mobileLens?.width ?? 0, opacity: mobileLens ? 1 : 0 }}
+            className="absolute left-0 top-0 h-full rounded-full bg-ink/10 transition-[transform,opacity] duration-300 ease-out"
+            style={{ transform: `translateX(${mobileLens?.left ?? 0}px)`, width: mobileLens?.width ?? 0, opacity: mobileLens ? 1 : 0 }}
           />
           {items.map(({ id, label, Icon }) => (
             <li key={id} data-id={id}>
               <a
                 href={`/#${id}`}
                 aria-current={active === id ? "true" : undefined}
-                className={`relative z-10 flex flex-col items-center gap-0.5 rounded-full py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+                className={`relative z-10 flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] transition-colors ${
                   active === id ? "text-ink" : "text-ink-soft"
                 }`}
               >
@@ -174,7 +161,7 @@ export default function Nav() {
           <li>
             <Link
               href="/resume"
-              className="relative z-10 flex flex-col items-center gap-0.5 rounded-full py-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-ink-soft"
+              className="relative z-10 flex flex-col items-center gap-0.5 rounded-full py-1.5 text-[11px] text-ink-soft"
             >
               <FileText className="h-[18px] w-[18px]" aria-hidden />
               Resume

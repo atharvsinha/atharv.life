@@ -1,28 +1,16 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Jost, DM_Mono } from "next/font/google";
+import { Young_Serif } from "next/font/google";
 import { EMAIL, SITE_URL, education, links, profile, skills } from "../lib/content";
 import { themeScript } from "../lib/theme";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const youngSerif = Young_Serif({
+  variable: "--font-young-serif",
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
-  style: ["normal", "italic"],
+  weight: "400",
 });
 
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-});
-
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-const title = "Atharv Sinha | Senior Full-Stack Engineer (TypeScript, Node.js, React)";
+const title = "Atharv Sinha, senior full-stack engineer (TypeScript, Node.js, React)";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -60,8 +48,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5efe2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1533" },
+    { media: "(prefers-color-scheme: light)", color: "#e9ecdb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0e1a3b" },
   ],
   colorScheme: "light dark",
 };
@@ -92,7 +80,7 @@ const jsonLd = {
       familyName: "Sinha",
       url: SITE_URL,
       image: `${SITE_URL}/images/hero-portrait.jpg`,
-      jobTitle: profile.title,
+      jobTitle: "Senior Full-Stack Engineer",
       description: profile.description,
       email: `mailto:${EMAIL}`,
       address: { "@type": "PostalAddress", addressCountry: "IN" },
@@ -107,13 +95,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jost.variable} ${dmMono.variable} antialiased`}
+      className={`${youngSerif.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="grain min-h-screen bg-paper text-ink">
+      <body className="min-h-screen bg-paper text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}

@@ -53,24 +53,11 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={isNight ? "Switch to day mode" : "Switch to night mode"}
-      title={`${isNight ? "Night" : "Day"} mode, set by your local time. Click to switch.`}
-      className="glass-clear group relative inline-flex h-8 w-[74px] items-center rounded-full px-1"
+      aria-label={isNight ? "Night mode is on. Switch to day mode" : "Day mode is on. Switch to night mode"}
+      title={`${isNight ? "Night" : "Day"} mode, set by your local time`}
+      className="grid h-10 w-10 cursor-pointer place-items-center rounded-full text-ink-soft hover:bg-ink/10 hover:text-ink"
     >
-      <span
-        aria-hidden
-        className={`absolute top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-night shadow-[inset_0_1px_1px_rgb(255_255_255/0.8),inset_0_-2px_3px_rgb(0_0_0/0.15),0_2px_6px_rgb(0_0_0/0.25)] transition-all duration-500 ease-[cubic-bezier(0.3,1.5,0.5,1)] group-active:scale-90 ${
-          isNight ? "left-[45px]" : "left-1"
-        }`}
-      >
-        {isNight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-      </span>
-      <span
-        aria-hidden
-        className={`w-full font-mono text-[9px] uppercase tracking-[0.15em] text-ink-soft ${isNight ? "pl-1 text-left" : "pr-1 text-right"}`}
-      >
-        {isNight ? "Night" : "Day"}
-      </span>
+      {isNight ? <Moon className="h-5 w-5" aria-hidden /> : <Sun className="h-5 w-5" aria-hidden />}
     </button>
   );
 }

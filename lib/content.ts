@@ -9,15 +9,13 @@ export const RESUME_PDF = "/Atharv_Sinha_Resume.pdf";
 
 export const profile = {
   name: "Atharv Sinha",
-  title: "Senior Full-Stack Engineer",
+  title: "Senior full-stack engineer",
   location: "Remote from India",
   timezone: "UTC+5:30",
-  overlap: "Open to teams worldwide",
+  where: "Remote from India (UTC+5:30). Easy overlap with Dubai, Singapore, Tokyo and Sydney, and with US mornings.",
   lede: "I make slow, fragile systems fast and reliable, then own them in production.",
   summary:
     "5+ years shipping B2B SaaS and consumer products in TypeScript, React, Node.js, Python and PostgreSQL, 4+ of them remote with US and UK teams.",
-  reach:
-    "UTC+5:30 sits between Europe and Asia-Pacific: easy overlap with Dubai, Singapore, Tokyo and Sydney, and with US mornings.",
   offClock:
     "Off the clock I'm an indie singer-songwriter and a PADI Advanced Open Water diver, usually somewhere between the mountains and the sea.",
   description:
@@ -33,28 +31,13 @@ export const links = {
   youtube: "https://www.youtube.com/watch?v=xwflFXBKjSw",
 };
 
-export type Stat = { value: string; label: string; where: string };
+// A few results from the resume, shown under the hero. Every number is on the resume.
+export type Result = { figure: string; text: string; where: string };
 
-export const heroStats: Stat[] = [
-  { value: "2.9s → 0.4s", label: "p50 latency on recommendations", where: "Edirq" },
-  { value: "2–3 min → 20–30s", label: "quote generation time", where: "InsureComp" },
-  { value: "15+", label: "production integrations in 7 months", where: "Yoti" },
-  { value: "45%", label: "of backend PRs on a five-engineer team", where: "Edirq" },
-];
-
-export const principles = [
-  {
-    title: "Plan it in writing",
-    body: "A short written plan and the schema come before the code, so the team argues about the design and not the diff.",
-  },
-  {
-    title: "Own it to production",
-    body: "From the UI to the release to the 2am fix. If I shipped it, I watch it in production.",
-  },
-  {
-    title: "Talk to the customer",
-    body: "I've run discovery calls with US clients and joined customer calls with banks. Specs get better when you hear the problem first hand.",
-  },
+export const results: Result[] = [
+  { figure: "2.9s → 0.4s", text: "p50 latency on recommendations, by precomputing lists and flattening per-row visibility checks.", where: "Edirq" },
+  { figure: "2–3 min → 20–30s", text: "to generate an insurance quote, after I co-designed splitting a monolithic calculation engine into its own service.", where: "InsureComp" },
+  { figure: "15+", text: "production integrations shipped in 7 months, as the sole developer working on integrations.", where: "Yoti" },
 ];
 
 export type CaseStudy = {
