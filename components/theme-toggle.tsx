@@ -55,11 +55,11 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isNight ? "Switch to day mode" : "Switch to night mode"}
       title={`${isNight ? "Night" : "Day"} mode, set by your local time. Click to switch.`}
-      className="group relative inline-flex h-8 w-[74px] items-center rounded-full border border-ink/20 bg-snow/70 px-1 transition-colors hover:border-ink/40"
+      className="glass-clear group relative inline-flex h-8 w-[74px] items-center rounded-full px-1"
     >
       <span
         aria-hidden
-        className={`absolute top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-night transition-all duration-300 ${
+        className={`absolute top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-night shadow-[inset_0_1px_1px_rgb(255_255_255/0.8),inset_0_-2px_3px_rgb(0_0_0/0.15),0_2px_6px_rgb(0_0_0/0.25)] transition-all duration-500 ease-[cubic-bezier(0.3,1.5,0.5,1)] group-active:scale-90 ${
           isNight ? "left-[45px]" : "left-1"
         }`}
       >

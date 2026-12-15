@@ -17,7 +17,7 @@ export default function CopyEmail({ email }: { email: string }) {
           window.location.href = `mailto:${email}`;
         }
       }}
-      className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-cream transition-colors hover:bg-cream hover:text-night"
+      className="glass-dark glass-press inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-cream"
     >
       {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
       <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>

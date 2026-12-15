@@ -7,7 +7,7 @@ import { GithubIcon, InstagramIcon, LinkedinIcon } from "./icons";
 
 export default function Footer() {
   return (
-    <footer id="contact" className="sec-footer relative overflow-hidden px-5 pb-10 pt-20 text-cream md:px-8 md:pt-28">
+    <footer id="contact" className="sec-footer relative overflow-hidden px-5 pb-28 pt-20 md:pb-10 text-cream md:px-8 md:pt-28">
       <NightSky stars={[{ top: "12%", left: "12%", size: 44 }, { top: "30%", left: "84%", size: 60 }]} />
       <div className="relative mx-auto max-w-4xl text-center">
         <p className="label-rule font-mono text-xs uppercase tracking-[0.25em] text-sand">Get in touch</p>
@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
           <a
             href={MAILTO}
-            className="group inline-flex items-center gap-2 rounded-full bg-coral px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-snow transition-transform hover:-translate-y-0.5"
+            className="glass-tinted glass-press group inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-xs uppercase tracking-[0.14em] text-snow"
           >
             Email me
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
@@ -34,7 +34,7 @@ export default function Footer() {
           <CopyEmail email={EMAIL} />
           <Link
             href="/resume"
-            className="inline-flex items-center gap-2 rounded-full border border-cream/40 px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-cream transition-colors hover:bg-cream hover:text-night"
+            className="glass-dark glass-press inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-cream"
           >
             Resume
           </Link>
@@ -57,7 +57,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="block rounded-full p-2.5 text-cream/70 transition-colors hover:bg-cream/10 hover:text-cream"
+                className="glass-dark glass-press grid h-11 w-11 place-items-center rounded-full text-cream/80 hover:text-cream"
               >
                 <Icon className="h-5 w-5" />
               </a>

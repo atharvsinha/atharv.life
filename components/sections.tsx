@@ -39,7 +39,7 @@ export function Skills() {
       />
       <div className="relative mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {skills.map((s) => (
-          <div key={s.group} className="rounded-md border border-ink/12 bg-[var(--card-glass)] p-5 backdrop-blur-md">
+          <div key={s.group} className="material rounded-3xl p-5">
             <h3 className="border-b-2 border-ink pb-1.5 font-mono text-xs uppercase tracking-[0.22em] text-ink">
               {s.group}
             </h3>
@@ -108,7 +108,7 @@ export function Music() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-ink/20 bg-snow px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-ink transition-colors hover:border-ink"
+                  className="glass glass-press inline-flex items-center gap-2 rounded-full px-4 py-2 font-mono text-xs uppercase tracking-[0.14em] text-ink"
                 >
                   <Icon className="h-4 w-4" />
                   {label}
@@ -163,7 +163,7 @@ export function Travels() {
             href={links.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-cream/50 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-cream transition-colors hover:bg-cream hover:text-night"
+            className="glass glass-press inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-ink"
           >
             <InstagramIcon className="h-4 w-4" />
             More on @where.is.atharv
