@@ -1,144 +1,51 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, FileText, Globe2, MapPin } from "lucide-react";
-import { MAILTO, heroStats, links, profile } from "../lib/content";
-import { GithubIcon, LinkedinIcon } from "./icons";
-import { DayLand, Moon, NightSky, Ridge, Sun } from "./decor";
+import { ArrowRight } from "lucide-react";
+import { MAILTO, profile } from "../lib/content";
+import Rich from "./rich";
+import SpeedDemo from "./speed-demo";
 
+// The photo runs the full height of the headline, summary and bars beside it.
 export default function Hero() {
   return (
-    <section aria-labelledby="hero-title" className="sec-hero relative overflow-hidden">
-      <DayLand />
-      <NightSky
-        stars={[
-          { top: "12%", left: "6%", size: 44 },
-          { top: "62%", left: "44%", size: 30 },
-          { top: "30%", left: "52%", size: 54 },
-          { top: "78%", left: "90%", size: 36 },
-        ]}
-      />
-      <Sun className="day-only pointer-events-none absolute right-[8%] top-14 hidden h-40 w-40 opacity-80 md:block" />
-      <Moon className="night-only pointer-events-none absolute right-[5%] top-6 hidden h-52 w-52 md:block" />
+    <section className="shell grid gap-12 pb-20 pt-10 md:pb-24 md:pt-12 lg:grid-cols-[1fr_min(28vw,25.5rem)] lg:gap-10 lg:pt-9 xl:gap-14">
+      <div className="flex flex-col">
+        {/* Beside the photo on wide screens, up here when the photo stacks below */}
+        <p className="mb-4 text-xl font-bold leading-none tracking-[-0.02em] lg:hidden">{profile.title}</p>
+        <h1 className="wide max-w-[15ch] text-[clamp(2.4rem,8.4vw,5.5rem)] leading-[0.98] lg:max-w-none lg:text-[min(6.2vw,5.55rem)]">
+          {profile.headline}
+        </h1>
+        <p className="mt-5 max-w-[48rem] text-lg leading-normal text-soft"><Rich>{profile.summary}</Rich></p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a href={MAILTO} className="btn btn-solid">
+            Email me
+            <ArrowRight className="h-[18px] w-[18px]" aria-hidden />
+          </a>
+          <Link href="/resume" className="btn btn-line">
+            Resume
+          </Link>
+        </div>
+        <div className="mt-10 lg:mt-auto lg:pt-8">
+          <SpeedDemo />
+        </div>
+      </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-28 md:grid-cols-12 md:px-8 md:pb-24 md:pt-36">
-        <div className="md:col-span-7">
-          <p className="rise flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-[0.2em] text-lagoon-deep">
-            <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5" aria-hidden />
-              {profile.location}
-            </span>
-            <span aria-hidden className="text-ink-faint">·</span>
-            <span>{profile.timezone}</span>
-            <span aria-hidden className="text-ink-faint">·</span>
-            <span>{profile.overlap}</span>
-          </p>
-
-          <h1
-            id="hero-title"
-            className="rise mt-5 font-display text-6xl font-semibold leading-[0.95] tracking-tight text-ink [animation-delay:60ms] sm:text-7xl lg:text-8xl"
-          >
-            Atharv Sinha
-          </h1>
-          <p className="rise mt-4 font-display text-2xl italic text-pine [animation-delay:120ms] md:text-3xl">
-            {profile.title}
-          </p>
-
-          <p className="rise mt-7 max-w-xl text-xl leading-snug text-ink [animation-delay:180ms] md:text-2xl">
-            {profile.lede}
-          </p>
-          <p className="rise mt-3 max-w-xl text-base text-ink-soft [animation-delay:220ms] md:text-lg">
-            {profile.summary}
-          </p>
-          <p className="rise mt-3 flex max-w-xl items-start gap-2 text-sm text-lagoon-deep [animation-delay:240ms]">
-            <Globe2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            <span>{profile.reach}</span>
-          </p>
-
-          <div className="rise mt-9 flex flex-wrap items-center gap-3 [animation-delay:280ms]">
-            <a
-              href={MAILTO}
-              className="glass-tinted glass-press group inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-sm uppercase tracking-[0.14em] text-snow"
-            >
-              Email me
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-            </a>
-            <Link
-              href="/resume"
-              className="glass glass-press inline-flex items-center gap-2 rounded-full px-6 py-3 font-mono text-sm uppercase tracking-[0.14em] text-ink"
-            >
-              <FileText className="h-4 w-4" aria-hidden />
-              Resume
-            </Link>
-            <div className="ml-1 flex items-center gap-2">
-              <a
-                href={links.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="glass-clear glass-press grid h-11 w-11 place-items-center rounded-full text-ink-soft hover:text-ink"
-              >
-                <LinkedinIcon className="h-5 w-5" />
-              </a>
-              <a
-                href={links.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub profile"
-                className="glass-clear glass-press grid h-11 w-11 place-items-center rounded-full text-ink-soft hover:text-ink"
-              >
-                <GithubIcon className="h-5 w-5" />
-              </a>
-            </div>
+      <figure className="flex flex-col">
+        {/* A white mat with the nav bar's hairline and shadow */}
+        <div className="flex-1 bg-[var(--mat)] p-2.5 shadow-[var(--mat-shadow)]">
+          <div className="relative aspect-[4/5] h-full w-full overflow-hidden lg:aspect-auto">
+            <Image
+              src="/images/hero-portrait.jpg"
+              alt="Atharv on a dive boat, smiling, with the sea behind"
+              fill
+              preload
+              sizes="(max-width: 1024px) 100vw, 480px"
+              className="object-cover object-[40%_50%]"
+            />
           </div>
         </div>
-
-        <figure className="rise relative mx-auto w-full max-w-[340px] [animation-delay:140ms] md:col-span-5 md:max-w-none md:justify-self-end lg:max-w-[400px]">
-          <div className="stamp rotate-[2deg]">
-            <div className="relative aspect-[4/5] overflow-hidden">
-              <Image
-                src="/images/hero-portrait.jpg"
-                alt="Atharv Sinha on a dive boat, smiling, holding his fins"
-                fill
-                priority
-                sizes="(max-width: 768px) 340px, 400px"
-                className="object-cover"
-              />
-            </div>
-            <div className="flex items-center justify-between px-1 pt-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-soft">
-              <span>Senior Full-Stack</span>
-              <span className="text-coral">5+ yrs</span>
-            </div>
-          </div>
-          <div
-            aria-hidden
-            className="glass absolute -left-7 -top-7 flex h-24 w-24 -rotate-12 flex-col items-center justify-center rounded-full text-center font-mono text-[9px] uppercase leading-tight tracking-[0.15em] text-lagoon-deep"
-          >
-            <span>Remote</span>
-            <span className="my-0.5 text-[13px] font-medium">IST</span>
-            <span>Worldwide</span>
-          </div>
-          <figcaption className="mt-6 max-w-sm text-sm italic text-ink-soft md:ml-auto md:text-right">
-            {profile.offClock}
-          </figcaption>
-        </figure>
-      </div>
-
-      {/* Proof, right under the fold line: four ticket stubs */}
-      <div className="relative mx-auto max-w-6xl px-5 pb-16 md:px-8 md:pb-20">
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {heroStats.map((s) => (
-            <li key={s.label} className="ticket px-7 py-5">
-              <p className="whitespace-nowrap font-display text-2xl font-semibold tracking-tight text-lagoon-deep xl:text-[1.7rem]">{s.value}</p>
-              <p className="mt-1.5 text-sm leading-snug text-ink">{s.label}</p>
-              <p className="mt-3 border-t border-dashed border-ink/20 pt-2 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">
-                {s.where}
-              </p>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <Ridge className="h-16 md:h-24" />
+        <figcaption className="hidden pt-5 lg:block text-[1.35rem] font-bold leading-none tracking-[-0.025em]">{profile.title}</figcaption>
+      </figure>
     </section>
   );
 }

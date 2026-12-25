@@ -5,7 +5,8 @@ Live at [atharv.life](https://atharv.life). Portfolio of Atharv Sinha, Senior Fu
 ## Editing content
 
 Every word on the site lives in `lib/content.ts`. It must match the master resume in
-`public/Atharv_Sinha_Resume.pdf`. Don't add numbers that aren't on the resume.
+`public/Atharv_Sinha_Resume.pdf`. Don't add numbers that aren't on the resume
+or confirmed by Atharv (those are listed at the top of the file).
 
 When content changes, bump `lastModified` in `app/sitemap.ts`.
 
@@ -13,14 +14,14 @@ When content changes, bump `lastModified` in `app/sitemap.ts`.
 
 - Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS v4
-- Fonts: Fraunces, Jost, DM Mono (via `next/font`)
+- Fonts: Archivo (wide cut) for headlines and numbers, Bricolage Grotesque for reading, Familjen Grotesk italic for the title in the nav bar (via `next/font`)
 - Fully static: every route is prerendered
 
 ## SEO
 
-- Metadata, canonical URLs and Open Graph in `app/layout.tsx` and `app/resume/page.tsx`
+- Metadata, canonical URLs and Open Graph in `app/layout.tsx`, `app/resume/page.tsx` and `app/work/[slug]/page.tsx`
 - JSON-LD (`WebSite`, `ProfilePage`, `Person`) in `app/layout.tsx`
-- Generated social card: `app/opengraph-image.tsx` (portrait from `assets/og-portrait.jpg`)
+- Social card: `app/opengraph-image.jpg`, a 1200×630 screenshot of `assets/og.html`
 - `app/sitemap.ts`, `app/robots.ts`
 
 ## Develop

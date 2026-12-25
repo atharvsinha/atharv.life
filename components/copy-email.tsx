@@ -17,7 +17,7 @@ export default function CopyEmail({ email }: { email: string }) {
           window.location.href = `mailto:${email}`;
         }
       }}
-      className="glass-dark glass-press inline-flex items-center gap-2 rounded-full px-5 py-3 font-mono text-xs uppercase tracking-[0.14em] text-cream"
+      className="btn [--fill:#17181b] [--on-fill:#ffd21f] shadow-[inset_0_0_0_2px_#17181b]"
     >
       {copied ? <Check className="h-4 w-4" aria-hidden /> : <Copy className="h-4 w-4" aria-hidden />}
       <span aria-live="polite">{copied ? "Copied" : "Copy email"}</span>
