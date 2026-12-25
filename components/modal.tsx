@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { X } from "lucide-react";
 
@@ -9,7 +9,17 @@ import { X } from "lucide-react";
 export default function Modal({ labelledBy, children }: { labelledBy: string; children: React.ReactNode }) {
   const router = useRouter();
   const path = usePathname();
-  const panel = useRef<HTMLDivElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const scroller = useRef<HTMLDivElement>(null);
+  const closing = useRef(false);
+  const pressedOutside = useRef(false);
+
+  // Once only: a second Back would leave the page underneath
+  const close = useCallback(() => {
+    if (closing.current) return;
+    closing.current = true;
+    router.back();
+  }, [router]);
 
   useEffect(() => {
     const page = document.getElementById("page");
@@ -19,7 +29,7 @@ export default function Modal({ labelledBy, children }: { labelledBy: string; ch
     if (page) page.inert = true;
     root.style.overflow = "hidden";
     document.body.style.paddingRight = `${gap}px`;
-    const key = (e: KeyboardEvent) => e.key === "Escape" && router.back();
+    const key = (e: KeyboardEvent) => e.key === "Escape" && close();
     document.addEventListener("keydown", key);
     return () => {
       document.removeEventListener("keydown", key);
@@ -28,35 +38,42 @@ export default function Modal({ labelledBy, children }: { labelledBy: string; ch
       document.body.style.paddingRight = "";
       if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
     };
-  }, [router]);
+  }, [close]);
 
   // Opening a job, or moving to the next one, starts at its top
   useEffect(() => {
-    panel.current?.scrollTo(0, 0);
-    panel.current?.focus({ preventScroll: true });
+    scroller.current?.scrollTo(0, 0);
+    sheet.current?.focus({ preventScroll: true });
   }, [path]);
 
   return (
     <div
       className="scrim fixed inset-0 z-[60] flex items-end justify-center bg-black/55 pt-12 backdrop-blur-md md:items-center md:p-8"
-      onClick={(e) => e.target === e.currentTarget && router.back()}
+      // Dragging a text selection out of the sheet ends in a click here too
+      onPointerDown={(e) => {
+        pressedOutside.current = e.target === e.currentTarget;
+      }}
+      onClick={(e) => e.target === e.currentTarget && pressedOutside.current && close()}
     >
-      <div className="sheet relative w-full max-w-[60rem] overflow-hidden bg-page shadow-2xl">
+      <div
+        ref={sheet}
+        role="dialog"
+        aria-modal
+        aria-labelledby={labelledBy}
+        tabIndex={-1}
+        className="sheet relative w-full max-w-[60rem] overflow-hidden bg-page shadow-2xl outline-none"
+      >
         <button
           type="button"
-          onClick={() => router.back()}
+          onClick={close}
           className="btn absolute right-4 top-4 z-10 [--base:#17181b] [--fill:#ffffff] [--on-base:#ffffff] [--on-fill:#17181b] md:right-6 md:top-6"
         >
           Close
           <X className="h-4 w-4" aria-hidden />
         </button>
         <div
-          ref={panel}
-          role="dialog"
-          aria-modal
-          aria-labelledby={labelledBy}
-          tabIndex={-1}
-          className="max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain outline-none md:max-h-[calc(100dvh-4rem)]"
+          ref={scroller}
+          className="max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain md:max-h-[calc(100dvh-4rem)]"
         >
           {children}
         </div>

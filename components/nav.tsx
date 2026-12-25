@@ -37,7 +37,7 @@ export default function Nav() {
           <ul className="hidden items-center md:flex">
             {items.map((i) => (
               <li key={i.href}>
-                <Link href={i.href} className="nav-item h-11 px-3.5 text-[15px]">
+                <Link href={i.href} className="nav-item h-11 px-2.5 text-[15px] lg:px-3.5">
                   {i.label}
                 </Link>
               </li>

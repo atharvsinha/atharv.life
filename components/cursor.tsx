@@ -53,8 +53,8 @@ export function Cursor() {
       if (e.pointerType !== "mouse") return show(false);
       el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       const target = e.target instanceof Element ? e.target : null;
-      // An embedded player keeps its own pointer
-      show(target?.tagName !== "IFRAME");
+      // The Spotify player and the PDF viewer keep their own pointer
+      show(!target?.matches("iframe, object, embed"));
     };
     document.addEventListener("pointermove", move, on);
     document.addEventListener("pointerover", move, on);

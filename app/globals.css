@@ -183,12 +183,15 @@
   .nav-item::after {
     content: "";
     position: absolute;
-    inset: auto 0.875rem 0.45rem;
+    inset: auto 0.625rem 0.45rem;
     height: 2px;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  @media (min-width: 64rem) {
+    .nav-item::after { inset-inline: 0.875rem; }
   }
   @media (hover: hover) {
     .nav-item:hover { transform: scale(1.2); }

@@ -45,11 +45,8 @@ export const metadata: Metadata = {
     siteName: "Atharv Sinha",
     locale: "en_US",
   },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description: profile.description,
-  },
+  // Title and description fall back to each page's Open Graph ones
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {

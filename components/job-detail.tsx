@@ -68,7 +68,7 @@ export default function JobDetail({ role, titleId }: { role: Role; titleId?: str
           </Block>
         )}
         <Block title={cs?.decisions ? "What I built" : "What I did"}>
-          <List items={cs?.actions ?? role.bullets} />
+          <List items={cs?.actions ?? role.bullets ?? []} />
         </Block>
         {cs?.incident && <Block title={cs.incident.title}>{cs.incident.body}</Block>}
         {cs && (

@@ -126,7 +126,7 @@ export type Role = {
   location: string;
   about: string;
   highlight: { value: string; label: string };
-  bullets: string[];
+  bullets?: string[]; // jobs without a case study
   stack: string[];
   caseStudy?: CaseStudy;
 };
@@ -222,13 +222,6 @@ export const fullTimeRoles: Role[] = [
     location: "Bangalore",
     about: "Multi-tenant workers’ compensation quoting SaaS for US PEOs.",
     highlight: { value: "20–30s", label: "quotes, down from 2\u2060–\u20603 minutes" },
-    bullets: [
-      "Replaced a 2–3 minute blocking quote screen with a 20–30 second background flow and in-app notification, by co-designing the split of a monolithic calculation engine (about 46 US state-regulated formulas) into its own service.",
-      "Built plug-and-play onboarding, one base app with per-client toggles. Client onboarding went from 2 months to 2 weeks, and 5 new clients signed on it.",
-      "Built an async Lambda pipeline for state-aware ACORD PDFs and a two-way Salesforce integration.",
-      "Took forms failing with errors from 10% to 0% by adding validation and fixed schemas to form and Salesforce data.",
-      "Ran discovery calls with US clients, turned loose requirements into specs, and designed role-based access for agents, carriers and underwriters.",
-    ],
     stack: ["TypeScript", "React", "Node.js", "AWS Lambda", "DynamoDB", "S3", "Salesforce"],
     caseStudy: {
       context:
@@ -243,6 +236,7 @@ export const fullTimeRoles: Role[] = [
         "Moved the frontend from class components to functional React and Context API across 45–50 environment instances.",
         "Built ACORD PDF generation on Lambda, a two-way Salesforce integration, and role-based access for agents, carriers and underwriters.",
         "Moved CI from GitLab to GitHub, cutting the per-seat cost from $23 to $4 a month, about $5,000 a year.",
+        "Ran discovery calls with US clients and turned loose requirements into specs.",
         "Mentored junior engineers on the calculation backend.",
       ],
       incident: {
@@ -268,10 +262,6 @@ export const fullTimeRoles: Role[] = [
     location: "Remote",
     about: "UK digital identity company: identity verification, age estimation and eSignatures for B2B platforms.",
     highlight: { value: "15+", label: "production integrations in 7 months" },
-    bullets: [
-      "Owned integrations from ideation to production to real user feedback, shipping 15+ in 7 months as the sole developer and connecting Yoti IDV and eSign to Salesforce, HubSpot, Dynamics 365, Rippling, BambooHR, Stripe and more.",
-      "Built 10+ workflows chaining up to 7 SaaS products, cutting manual processing 50–70%, and refined them on customer calls, including with banks.",
-    ],
     stack: ["TypeScript", "Prismatic", "OAuth 2.0", "Webhooks", "Salesforce", "HubSpot"],
     caseStudy: {
       context:
