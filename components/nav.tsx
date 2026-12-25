@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import { profile } from "../lib/content";
 import ThemeToggle from "./theme-toggle";
 import { useLens } from "./use-lens";
 
@@ -30,8 +31,9 @@ export default function Nav() {
         aria-label="Main"
         className="glass mx-auto flex h-14 max-w-[84rem] items-center justify-between gap-4 rounded-full pl-5 pr-1.5 md:pl-6 md:pr-2.5"
       >
-        <Link href="/" className="wide whitespace-nowrap text-lg" onClick={() => setOpen(false)}>
-          Atharv Sinha
+        <Link href="/" className="flex items-baseline gap-3 whitespace-nowrap" onClick={() => setOpen(false)}>
+          <span className="wide text-lg">Atharv Sinha</span>
+          <span className="hidden font-title text-[17px] italic leading-none tracking-[-0.01em] min-[70rem]:inline">{profile.title}</span>
         </Link>
         <div className="flex items-center">
           <ul className="hidden items-center md:flex">

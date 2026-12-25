@@ -9,7 +9,6 @@ import { X } from "lucide-react";
 export default function Modal({ labelledBy, children }: { labelledBy: string; children: React.ReactNode }) {
   const router = useRouter();
   const path = usePathname();
-  const sheet = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const closing = useRef(false);
   const pressedOutside = useRef(false);
@@ -43,7 +42,8 @@ export default function Modal({ labelledBy, children }: { labelledBy: string; ch
   // Opening a job, or moving to the next one, starts at its top
   useEffect(() => {
     scroller.current?.scrollTo(0, 0);
-    sheet.current?.focus({ preventScroll: true });
+    // The part that scrolls, so the arrow and Page keys work straight away
+    scroller.current?.focus({ preventScroll: true });
   }, [path]);
 
   return (
@@ -56,12 +56,10 @@ export default function Modal({ labelledBy, children }: { labelledBy: string; ch
       onClick={(e) => e.target === e.currentTarget && pressedOutside.current && close()}
     >
       <div
-        ref={sheet}
         role="dialog"
         aria-modal
         aria-labelledby={labelledBy}
-        tabIndex={-1}
-        className="sheet relative w-full max-w-[60rem] overflow-hidden bg-page shadow-2xl outline-none"
+        className="sheet relative w-full max-w-[60rem] overflow-hidden bg-page shadow-2xl"
       >
         <button
           type="button"
@@ -73,7 +71,8 @@ export default function Modal({ labelledBy, children }: { labelledBy: string; ch
         </button>
         <div
           ref={scroller}
-          className="max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain md:max-h-[calc(100dvh-4rem)]"
+          tabIndex={-1}
+          className="outline-none max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain md:max-h-[calc(100dvh-4rem)]"
         >
           {children}
         </div>

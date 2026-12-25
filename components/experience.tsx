@@ -1,33 +1,41 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { contractGroup, contractRoles, fullTimeRoles, type Role } from "../lib/content";
+import JobRow from "./job-row";
 import { h2 } from "./sections";
 
-// The whole row opens the job over the page (app/@modal).
+// A click anywhere on the row opens the job over the page (app/@modal); dragging
+// selects its text.
 function Job({ role }: { role: Role }) {
+  const href = `/work/${role.id}`;
   return (
-    <li id={role.id} className="border-b border-line">
+    <JobRow
+      id={role.id}
+      className="job group grid gap-x-8 gap-y-4 border-b border-line py-6 md:grid-cols-[1fr_14rem_auto] md:items-center md:py-7"
+    >
+      <div>
+        <h4 className="wide text-[1.75rem] leading-none md:text-[2.1rem]">
+          <Link href={href} scroll={false}>
+            {role.company}
+          </Link>
+        </h4>
+        <p className="mt-2.5 text-lg leading-snug text-ink">{role.role}</p>
+        <p className="text-soft">{role.period}</p>
+      </div>
+      <div>
+        <p className="wide text-2xl leading-none">{role.highlight.value}</p>
+        <p className="mt-1.5 leading-snug text-soft">{role.highlight.label}</p>
+      </div>
       <Link
-        href={`/work/${role.id}`}
+        href={href}
         scroll={false}
-        className="job group grid gap-x-8 gap-y-4 py-6 md:grid-cols-[1fr_14rem_auto] md:items-center md:py-7"
+        aria-label={`See details: ${role.company}`}
+        className="inline-flex min-h-11 items-center gap-2 justify-self-start font-semibold"
       >
-        <span>
-          <span className="wide block text-[1.75rem] leading-none md:text-[2.1rem]">{role.company}</span>
-          <span className="mt-2.5 block text-lg leading-snug text-ink">{role.role}</span>
-          <span className="block text-soft">{role.period}</span>
-        </span>
-        <span>
-          <span className="wide block text-2xl leading-none">{role.highlight.value}</span>
-          <span className="mt-1.5 block leading-snug text-soft">{role.highlight.label}</span>
-        </span>
-        <ArrowRight
-          aria-hidden
-          strokeWidth={2.25}
-          className="hidden h-7 w-7 transition-transform duration-300 group-hover:translate-x-1.5 md:block"
-        />
+        See details
+        <ArrowRight aria-hidden className="h-5 w-5 transition-transform duration-300 group-hover:translate-x-1" />
       </Link>
-    </li>
+    </JobRow>
   );
 }
 

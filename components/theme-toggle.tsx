@@ -9,6 +9,10 @@ type Theme = "day" | "night";
 function apply(theme: Theme) {
   if (theme === "night") document.documentElement.setAttribute("data-theme", "night");
   else document.documentElement.removeAttribute("data-theme");
+  // Job rows ease their text colour after a hover; a theme change is instant
+  for (const a of document.getAnimations()) {
+    if (a instanceof CSSTransition && a.transitionProperty.startsWith("--")) a.finish();
+  }
 }
 
 function readOverride(): Theme | null {

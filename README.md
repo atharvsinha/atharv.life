@@ -14,7 +14,7 @@ When content changes, bump `lastModified` in `app/sitemap.ts`.
 
 - Next.js 16 (App Router), React 19, TypeScript
 - Tailwind CSS v4
-- Fonts: Archivo (wide cut) for headlines and numbers, Bricolage Grotesque for reading (via `next/font`)
+- Fonts: Archivo (wide cut) for headlines and numbers, Bricolage Grotesque for reading, Familjen Grotesk italic for the title in the nav bar (via `next/font`)
 - Fully static: every route is prerendered
 
 ## SEO

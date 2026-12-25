@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
     description,
     alternates: { canonical: url },
     // Only the case studies have enough on them to stand alone in search
-    robots: role.caseStudy ? undefined : { index: false, follow: true },
+    ...(role.caseStudy ? {} : { robots: { index: false, follow: true } }),
     openGraph: { type: "article", url, title: `${title} | Atharv Sinha`, description, images: "/opengraph-image.jpg" },
   };
 }

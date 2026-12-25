@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Bricolage_Grotesque } from "next/font/google";
+import { Archivo, Bricolage_Grotesque, Familjen_Grotesk } from "next/font/google";
 import { Cursor } from "../components/cursor";
 import { EMAIL, SITE_URL, education, links, profile, skills } from "../lib/content";
 import { themeScript } from "../lib/theme";
@@ -14,6 +14,14 @@ const archivo = Archivo({
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+});
+
+// Only for the job title in the nav bar
+const familjen = Familjen_Grotesk({
+  variable: "--font-familjen",
+  subsets: ["latin"],
+  style: "italic",
+  display: "swap",
 });
 
 const title = "Atharv Sinha | Senior Full-Stack Engineer (TypeScript, Node.js, React)";
@@ -99,7 +107,7 @@ export default function RootLayout({ children, modal }: LayoutProps<"/">) {
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${bricolage.variable} antialiased`}
+      className={`${archivo.variable} ${bricolage.variable} ${familjen.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -29,11 +29,17 @@ export function Work() {
         {selectedWork.map((w) => (
           <li
             key={w.company}
-            className="group relative grid gap-6 border-t border-line py-8 md:py-9 lg:grid-cols-[7fr_5fr] lg:gap-16"
+            className="grid gap-6 border-t border-line py-8 md:py-9 lg:grid-cols-[7fr_5fr] lg:gap-16"
           >
             <div>
               <p className="wide whitespace-nowrap text-[clamp(1.5rem,8.2vw,2.75rem)] leading-none lg:text-[min(4.2vw,4rem)]">
-                {w.result}
+                <Link
+                  href={w.href}
+                  scroll={false}
+                  className="decoration-[0.07em] underline-offset-[0.14em] hover:underline"
+                >
+                  {w.result}
+                </Link>
               </p>
               <p className="mt-3 max-w-lg text-lg text-soft">{w.measure}</p>
               <p className="mt-1 max-w-lg text-lg font-semibold">{w.also}</p>
@@ -48,7 +54,7 @@ export function Work() {
                 href={w.href}
                 scroll={false}
                 aria-label={`${w.cta}: ${w.company}`}
-                className="mt-4 inline-flex items-center gap-2 font-semibold after:absolute after:inset-0 group-hover:underline group-hover:underline-offset-4"
+                className="group mt-2 inline-flex min-h-11 items-center gap-2 font-semibold hover:underline hover:underline-offset-4"
               >
                 {w.cta}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />

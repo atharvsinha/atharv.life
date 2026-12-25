@@ -6,6 +6,8 @@
 @theme inline {
   --font-sans: var(--font-bricolage), "Helvetica Neue", Arial, sans-serif;
 
+  --font-title: var(--font-familjen), "Helvetica Neue", Arial, sans-serif;
+
   --color-page: var(--page);
   --color-ink: var(--ink);
   --color-soft: var(--soft);
@@ -68,8 +70,12 @@
   }
   h1, h2, h3 { text-wrap: balance; }
   p, li { text-wrap: pretty; }
-  ::selection { background: #ffd21f; color: #17181b; }
+  /* Unlike the yellow marker (.hl), and reversed wherever the page is dark */
+  ::selection { background: #17181b; color: #ffd21f; }
+  [data-theme="night"] ::selection, .bg-stage ::selection { background: #ffd21f; color: #17181b; }
+  .bg-signal ::selection { background: #17181b; color: #ffd21f; }
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .bg-stage :focus-visible { outline-color: #ffffff; }
 }
 
 /* Headlines and numbers: the wide cut of Archivo, against Bricolage for reading. */
@@ -218,27 +224,82 @@
 }
 .cursor[data-on] { opacity: 1; }
 .cursor-glass {
-  width: 2.25rem;
-  height: 2.25rem;
-  margin: -1.125rem 0 0 -1.125rem;
-  border-radius: 999px;
-  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.75rem;
+  transform: translate(-50%, -50%);
+  transition: width 0.14s, height 0.14s, border-radius 0.14s, transform 0.2s;
   backdrop-filter: var(--lens, blur(1px));
   box-shadow:
     inset 0 0 0 1.5px var(--cursor-edge), inset 0 3px 3px -1px rgb(255 255 255 / 0.7),
     0 6px 16px -5px rgb(0 0 0 / 0.35);
 }
-.cursor[data-down] .cursor-glass { transform: scale(0.85); }
+.cursor[data-down] .cursor-glass { transform: translate(-50%, -50%) scale(0.85); }
+/* The exact point, ringed so it shows on light and dark */
+.cursor-glass::after {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px);
+  border-radius: 999px;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px var(--page);
+}
+.cursor:not([data-mode="glass"]) .cursor-glass::after { display: none; }
+/* Over anything clickable: a solid dot. The underline or fill does the rest. */
+.cursor[data-mode="dot"] .cursor-glass {
+  width: 0.625rem;
+  height: 0.625rem;
+  backdrop-filter: none;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--page);
+}
+/* Over selectable text: a slim bar, always the opposite of what's behind it */
+.cursor[data-mode="text"] .cursor-glass {
+  width: 3px;
+  height: calc(var(--char-h) * 1.1);
+  border-radius: 0;
+  backdrop-filter: invert(1) grayscale(1) contrast(9);
+  box-shadow: none;
+}
+/* Selecting: a see-through block over one character. The two rings show on
+   both light and dark. */
+.cursor[data-mode="select"] .cursor-glass {
+  width: calc(var(--char-w) + 4px);
+  height: var(--char-h);
+  border-radius: 0;
+  transform: translate(-50%, -50%);
+  transition: none;
+  backdrop-filter: none;
+  background: rgb(128 128 128 / 0.28);
+  box-shadow: 0 0 0 2px var(--ink), 0 0 0 3px var(--page);
+}
 html.glass-pointer, html.glass-pointer * { cursor: none !important; }
 
-/* Experience: a row loads yellow from the left, like the buttons. */
+/* Experience: a row loads yellow from the left, like the buttons. Its text
+   changes colour with it, and changes back only once the yellow has gone. */
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #17181b; }
+@property --soft { syntax: "<color>"; inherits: true; initial-value: #3a3d45; }
 .job {
+  color: var(--ink);
   background: linear-gradient(#ffd21f 0 0) 0 0 / 0% 100% no-repeat;
-  transition: background-size 0.45s cubic-bezier(0.65, 0, 0.2, 1), padding 0.45s cubic-bezier(0.65, 0, 0.2, 1);
+  transition:
+    background-size 0.45s cubic-bezier(0.65, 0, 0.2, 1), padding 0.45s cubic-bezier(0.65, 0, 0.2, 1),
+    --ink 0.1s 0.33s, --soft 0.1s 0.33s;
 }
-.job:hover, .job:focus-visible { background-size: 100% 100%; --ink: #17181b; --soft: #17181b; color: #17181b; }
+/* Reached by keyboard: only while the mouse isn't on another row */
+#experience:not(:has(.job:hover)) .job:has(a:focus-visible) {
+  background-size: 100% 100%;
+  --ink: #17181b;
+  --soft: #17181b;
+  transition-delay: 0s;
+}
+@media (hover: hover) {
+  .job { cursor: pointer; }
+  .job:hover { background-size: 100% 100%; --ink: #17181b; --soft: #17181b; transition-delay: 0s; }
+  [data-theme="night"] .job:hover ::selection { background: #17181b; color: #ffd21f; }
+}
 @media (hover: hover) and (min-width: 48rem) {
-  .job:hover, .job:focus-visible { padding-inline: 1.5rem; }
+  .job:hover, #experience:not(:has(.job:hover)) .job:has(a:focus-visible) { padding-inline: 1.5rem; }
 }
 
 /* A job or case study opened over the page */
