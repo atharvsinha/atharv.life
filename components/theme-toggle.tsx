@@ -55,22 +55,13 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label={isNight ? "Switch to day mode" : "Switch to night mode"}
       title={`${isNight ? "Night" : "Day"} mode, set by your local time. Click to switch.`}
-      className="glass-clear group relative inline-flex h-8 w-[74px] items-center rounded-full px-1"
+      className="nav-item h-11 gap-2 px-3.5 text-[15px]"
     >
-      <span
-        aria-hidden
-        className={`absolute top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full bg-sun text-night shadow-[inset_0_1px_1px_rgb(255_255_255/0.8),inset_0_-2px_3px_rgb(0_0_0/0.15),0_2px_6px_rgb(0_0_0/0.25)] transition-all duration-500 ease-[cubic-bezier(0.3,1.5,0.5,1)] group-active:scale-90 ${
-          isNight ? "left-[45px]" : "left-1"
-        }`}
-      >
-        {isNight ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-      </span>
-      <span
-        aria-hidden
-        className={`w-full font-mono text-[9px] uppercase tracking-[0.15em] text-ink-soft ${isNight ? "pl-1 text-left" : "pr-1 text-right"}`}
-      >
-        {isNight ? "Night" : "Day"}
-      </span>
+      {/* CSS picks the pair, so it is right before React loads. */}
+      <Sun aria-hidden className="h-[18px] w-[18px] night:hidden" />
+      <span aria-hidden className="night:hidden">Day</span>
+      <Moon aria-hidden className="hidden h-[18px] w-[18px] night:block" />
+      <span aria-hidden className="hidden night:inline">Night</span>
     </button>
   );
 }

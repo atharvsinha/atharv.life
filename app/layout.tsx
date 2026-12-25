@@ -1,25 +1,19 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Jost, DM_Mono } from "next/font/google";
+import { Archivo, Bricolage_Grotesque } from "next/font/google";
+import { Cursor } from "../components/cursor";
 import { EMAIL, SITE_URL, education, links, profile, skills } from "../lib/content";
 import { themeScript } from "../lib/theme";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  axes: ["SOFT", "opsz"],
-  style: ["normal", "italic"],
+  axes: ["wdth"],
 });
 
-const jost = Jost({
-  variable: "--font-jost",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-});
-
-const dmMono = DM_Mono({
-  variable: "--font-dm-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
 });
 
 const title = "Atharv Sinha | Senior Full-Stack Engineer (TypeScript, Node.js, React)";
@@ -60,8 +54,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5efe2" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b1533" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#17181b" },
   ],
   colorScheme: "light dark",
 };
@@ -103,30 +97,25 @@ const jsonLd = {
   ],
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${jost.variable} ${dmMono.variable} antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} ${bricolage.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="grain min-h-screen bg-paper text-ink">
+      <body className="min-h-screen bg-page text-ink">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
         />
-        {/* Liquid glass refraction: a soft turbulence warps what sits behind glass */}
-        <svg aria-hidden width="0" height="0" className="absolute">
-          <filter id="lg-distort" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.018" numOctaves="2" seed="7" result="noise" />
-            <feGaussianBlur in="noise" stdDeviation="2.5" result="soft" />
-            <feDisplacementMap in="SourceGraphic" in2="soft" scale="20" xChannelSelector="R" yChannelSelector="G" />
-          </filter>
-        </svg>
-        {children}
+        <div id="page">{children}</div>
+        {modal}
+        <Cursor />
       </body>
     </html>
   );
