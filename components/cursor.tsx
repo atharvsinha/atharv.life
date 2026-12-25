@@ -106,6 +106,11 @@ export function Cursor() {
     const move = (e: PointerEvent) => {
       if (e.pointerType !== "mouse") return show(false);
       const target = e.target instanceof Element ? e.target : null;
+      // The release can go missing, for example into a context menu
+      if (!(e.buttons & 1)) {
+        selecting = false;
+        el.toggleAttribute("data-down", false);
+      }
       place(e.clientX, e.clientY, target);
       // The Spotify player and the PDF viewer keep their own pointer
       show(!target?.matches("iframe, object, embed"));
@@ -113,7 +118,7 @@ export function Cursor() {
     document.addEventListener("pointermove", move, on);
     document.addEventListener("pointerover", move, on);
     const press = (e: PointerEvent) => {
-      selecting = e.pointerType === "mouse" && e.button === 0 && el.dataset.mode === "text";
+      selecting = e.pointerType === "mouse" && e.button === 0 && !e.ctrlKey && el.dataset.mode === "text";
       el.toggleAttribute("data-down", true);
       if (selecting) place(e.clientX, e.clientY, null);
     };

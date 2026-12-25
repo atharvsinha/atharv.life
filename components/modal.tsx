@@ -61,19 +61,22 @@ export default function Modal({ labelledBy, children }: { labelledBy: string; ch
         aria-labelledby={labelledBy}
         className="sheet relative w-full max-w-[60rem] overflow-hidden bg-page shadow-2xl"
       >
-        <button
-          type="button"
-          onClick={close}
-          className="btn absolute right-4 top-4 z-10 [--base:#17181b] [--fill:#ffffff] [--on-base:#ffffff] [--on-fill:#17181b] md:right-6 md:top-6"
-        >
-          Close
-          <X className="h-4 w-4" aria-hidden />
-        </button>
         <div
           ref={scroller}
           tabIndex={-1}
           className="outline-none max-h-[calc(100dvh-3rem)] overflow-y-auto overscroll-contain md:max-h-[calc(100dvh-4rem)]"
         >
+          {/* Inside the part that scrolls, so it is the first Tab stop */}
+          <div className="sticky top-4 z-10 h-0 md:top-6">
+            <button
+              type="button"
+              onClick={close}
+              className="btn absolute right-4 top-0 [--base:#17181b] [--fill:#ffffff] [--on-base:#ffffff] [--on-fill:#17181b] md:right-6"
+            >
+              Close
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+          </div>
           {children}
         </div>
       </div>
