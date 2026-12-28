@@ -275,27 +275,33 @@
 }
 html.glass-pointer, html.glass-pointer * { cursor: none !important; }
 
-/* Experience: a row loads yellow from the left, like the buttons. Its text
-   changes colour with it, and changes back only once the yellow has gone. */
-@property --ink { syntax: "<color>"; inherits: true; initial-value: #17181b; }
-@property --soft { syntax: "<color>"; inherits: true; initial-value: #3a3d45; }
+/* Experience: a row loads yellow from the left, like the buttons. --load is how
+   far the yellow has got, and each cell's text goes dark as the yellow passes it
+   (--at). One value drives both, so a quick pass of the mouse can't leave dark
+   text on a dark page. */
+@property --load { syntax: "<percentage>"; inherits: true; initial-value: 0%; }
 .job {
+  --rest-ink: var(--ink);
+  --rest-soft: var(--soft);
+  background: linear-gradient(#ffd21f 0 0) 0 0 / var(--load) 100% no-repeat;
+  transition: --load 0.45s cubic-bezier(0.65, 0, 0.2, 1), padding 0.45s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.job > * {
+  --at: 15%;
+  --dark: clamp(0%, (var(--load) - var(--at)) * 20 + 50%, 100%);
+  --ink: color-mix(in srgb, #17181b var(--dark), var(--rest-ink));
+  --soft: color-mix(in srgb, #17181b var(--dark), var(--rest-soft));
   color: var(--ink);
-  background: linear-gradient(#ffd21f 0 0) 0 0 / 0% 100% no-repeat;
-  transition:
-    background-size 0.45s cubic-bezier(0.65, 0, 0.2, 1), padding 0.45s cubic-bezier(0.65, 0, 0.2, 1),
-    --ink 0.1s 0.33s, --soft 0.1s 0.33s;
+}
+@media (min-width: 48rem) {
+  .job > :nth-child(2) { --at: 68%; }
+  .job > :nth-child(3) { --at: 92%; }
 }
 /* Reached by keyboard: only while the mouse isn't on another row */
-#experience:not(:has(.job:hover)) .job:has(a:focus-visible) {
-  background-size: 100% 100%;
-  --ink: #17181b;
-  --soft: #17181b;
-  transition-delay: 0s;
-}
+#experience:not(:has(.job:hover)) .job:has(a:focus-visible) { --load: 100%; }
 @media (hover: hover) {
   .job { cursor: pointer; }
-  .job:hover { background-size: 100% 100%; --ink: #17181b; --soft: #17181b; transition-delay: 0s; }
+  .job:hover { --load: 100%; }
   [data-theme="night"] .job:hover ::selection { background: #17181b; color: #ffd21f; }
 }
 @media (hover: hover) and (min-width: 48rem) {
