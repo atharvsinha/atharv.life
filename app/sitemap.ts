@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { SITE_URL, caseStudies } from "../lib/content";
 
 // Bump this when the content changes.
-const lastModified = new Date("2026-12-25");
+const lastModified = new Date("2026-12-31");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [

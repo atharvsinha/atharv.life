@@ -146,7 +146,8 @@ export const contractRoles: Role[] = [
     url: "https://samegen.com",
     role: "Senior Full-Stack Engineer",
     start: "2026-09",
-    period: "Sep 2026 – Present",
+    end: "2026-11",
+    period: "Sep – Nov 2026",
     location: "Remote",
     about: "SameGen, a social app from a San Francisco founding team. I took ownership of the existing backend.",
     highlight: { value: "95%", label: "lower cost for AI topic tagging" },
@@ -182,13 +183,14 @@ export const contractRoles: Role[] = [
     end: "2026-01",
     period: "Oct 2024 – Jan 2026",
     location: "Remote",
-    about: "AI evaluation work for Turing’s enterprise clients.",
+    about: "AI agent evaluation and training data for Turing’s enterprise clients.",
     highlight: { value: "99%", label: "client-rated accuracy, highest of any pod" },
     bullets: [
       "Made Pod Lead within weeks and led 4–6 engineers across time zones to **99% client-rated accuracy**, the highest of any pod. Two of the engineers I mentored became leads.",
-      "Wrote SQL outcome verifiers, seeded test databases and MCP tool definitions inside an agent evaluation harness, and diagnosed tool-use failures.",
+      "Wrote tasks, MCP tool definitions, seeded databases and SQL outcome verifiers inside **reinforcement learning (RL) environments**, then ran AI agents against them and traced their ReAct-style reasoning and tool calls to find where they failed.",
+      "Created and reviewed **supervised fine-tuning (SFT)** data, including multi-turn conversations and chain-of-thought (CoT) traces.",
     ],
-    stack: ["Python", "SQL", "MCP", "Team leadership"],
+    stack: ["Python", "SQL", "AI agents", "RL environments", "SFT", "ReAct", "CoT", "MCP", "Team leadership"],
   },
   {
     id: "ernest",
@@ -302,14 +304,14 @@ export const fullTimeRoles: Role[] = [
   },
 ];
 
-// Strongest first, both the groups and the items within them. Keep it to 20–25.
+// Strongest first, both the groups and the items within them. Keep it under 30.
 export const skills: { group: string; items: string[] }[] = [
   { group: "Languages", items: ["TypeScript", "Python", "SQL", "Go"] },
   { group: "Backend", items: ["Node.js", "REST", "GraphQL", "FastAPI"] },
   { group: "Frontend", items: ["React", "Next.js", "React Query", "WebSockets"] },
   { group: "Data", items: ["PostgreSQL", "Schema design & migrations", "Redis", "DynamoDB"] },
   { group: "Cloud & ops", items: ["AWS (Lambda, S3, SQS)", "Docker", "GitHub Actions", "OpenTelemetry"] },
-  { group: "AI & integrations", items: ["LLM APIs", "RAG", "MCP", "Salesforce"] },
+  { group: "AI & integrations", items: ["LLM APIs", "RAG", "AI agents", "RL environments", "SFT", "ReAct", "Chain-of-thought (CoT)", "MCP", "Salesforce"] },
 ];
 
 export const education = {
