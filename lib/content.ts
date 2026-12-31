@@ -166,7 +166,8 @@ export const contractRoles: Role[] = [
       "Added Sentry to a backend that had no error monitoring, covering the API and both workers, so failures arrive as alerts instead of turning up in log searches.",
       "Cut people search **from 1.6s to 0.4s** and halved the ranked feed, alongside the recommendations work, by moving heavy work out of the request path.",
       "Wrote concurrency tests that exposed a message-deletion deadlock, then fixed it.",
-      "Built with Claude Code daily and used Greptile for AI code review, checking the output of both before merging.",
+      "Set up Greptile AI review on backend PRs; it caught bugs that duplicated group chats and kept messaging removed members.",
+      "Built with Claude Code daily; caught a plan that would have cut the staging monitoring our load tests relied on.",
       "Turned the CEO’s goals into plans with targets and trade-offs, and advised against infrastructure the product didn’t need yet.",
       "Shipped AI topic tagging on every new post, choosing the model by measured test, at **about 95% lower cost**.",
     ],
@@ -229,7 +230,7 @@ export const fullTimeRoles: Role[] = [
       actions: [
         "Co-designed, with one other engineer, the split of the calculation engine into its own service, and redesigned the DynamoDB data model as part of it.",
         "Moved quoting to a background flow with an in-app notification, so users could keep working while a quote ran.",
-        "Built one base app with per-client feature toggles, so a new client became configuration instead of a fork.",
+        "Designed and built one base app with per-client feature toggles, so a new client became configuration instead of a fork.",
         "Added validation and fixed schemas for form and Salesforce data, so bad records are caught before they reach the calculation engine.",
         "Moved the frontend from class components to functional React and Context API across 45–50 environment instances.",
         "Built ACORD PDF generation on Lambda, a two-way Salesforce integration, and role-based access for agents, carriers and underwriters.",
