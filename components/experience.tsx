@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { contractGroup, contractRoles, fullTimeRoles, type Role } from "../lib/content";
+import { contractGroup, contractRoles, fullTimeRoles, projects, type Role } from "../lib/content";
 import JobRow from "./job-row";
 import { h2 } from "./sections";
 
@@ -63,6 +63,18 @@ export default function Experience() {
       </h2>
       <Group title="Contract" note={contractGroup.period} roles={contractRoles} />
       <Group title="Full-time" note="Jan 2021 – Jun 2024" roles={fullTimeRoles} />
+      <div className="mt-12 grid gap-4 md:mt-16 lg:grid-cols-[15rem_1fr] lg:gap-12">
+        <h3 className="text-xl font-semibold">Projects</h3>
+        <ul className="border-t-2 border-ink">
+          {projects.map((p) => (
+            <li key={p.name} className="border-b border-line py-6 md:py-7">
+              <h4 className="wide text-[1.75rem] leading-none md:text-[2.1rem]">{p.name}</h4>
+              <p className="mt-2.5 text-lg leading-snug text-ink">{p.kind}</p>
+              <p className="mt-1 text-soft">{p.summary}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
