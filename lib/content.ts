@@ -170,7 +170,7 @@ export const contractRoles: Role[] = [
       "Turned the CEO’s goals into plans with targets and trade-offs, and advised against infrastructure the product didn’t need yet.",
       "Shipped AI topic tagging on every new post, choosing the model by measured test, at **about 95% lower cost**.",
     ],
-    stack: ["TypeScript", "Bun", "Hono", "PostgreSQL", "Redis", "Docker"],
+    stack: ["TypeScript", "Bun", "Hono", "PostgreSQL", "Redis", "Docker", "Cloudflare", "Sentry", "PostHog", "ClickStack"],
   },
   {
     id: "turing",
@@ -306,7 +306,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Backend", items: ["Node.js", "REST", "GraphQL", "FastAPI"] },
   { group: "Frontend", items: ["React", "Next.js", "React Query", "WebSockets"] },
   { group: "Data", items: ["PostgreSQL", "Schema design & migrations", "Redis", "DynamoDB"] },
-  { group: "Cloud & ops", items: ["AWS (Lambda, S3, SQS)", "Docker", "GitHub Actions", "OpenTelemetry"] },
+  { group: "Cloud & ops", items: ["AWS (Lambda, S3, SQS)", "Cloudflare", "Docker", "GitHub Actions", "OpenTelemetry", "Sentry", "PostHog", "ClickStack"] },
   { group: "AI & integrations", items: ["AI agents", "Evals", "MCP", "RL environments", "RAG", "LLM APIs", "Salesforce"] },
 ];
 
