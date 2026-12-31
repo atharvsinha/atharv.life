@@ -18,7 +18,7 @@ export const profile = {
   overlap: "Open to teams worldwide",
   headline: "I make slow, fragile systems fast and reliable.",
   summary:
-    "In 5+ years across B2B SaaS and consumer products, I’ve turned **minutes of waiting into seconds** and **two-month client onboarding into two weeks**. I work in TypeScript, React, Node.js, Python and PostgreSQL, 4+ years of it remote with US and UK teams. On the AI side, I’ve built a **RAG platform**, led a pod **evaluating AI agents** and shipped AI features to production.",
+    "In 5+ years across B2B SaaS and consumer products, I’ve turned **minutes of waiting into seconds** and **two-month client onboarding into two weeks**. I work in TypeScript, React, Node.js, Python and PostgreSQL, 4 years of it remote with US and UK teams. On the AI side, I’ve built a **RAG platform**, led a pod **evaluating AI agents** and shipped AI features to production.",
   reach: "UTC+5:30. Easy overlap with Dubai, Singapore, Tokyo and Sydney, and with US mornings.",
   description:
     "Atharv Sinha is a senior full-stack engineer working remotely from India (UTC+5:30), open to remote roles with teams worldwide. 5+ years in TypeScript, React, Node.js, Python and PostgreSQL, owning B2B SaaS and consumer products from schema to production.",
@@ -55,8 +55,8 @@ export const selectedWork: {
   {
     company: "Edirq",
     year: "2026",
-    result: "Under 3 hours",
-    measure: "to restore and verify production after a data loss",
+    result: "Overnight",
+    measure: "recovery from a production data loss, with every record restored",
     also: "First error monitoring on the backend, with Sentry",
     summary:
       "SameGen, a social app from a San Francisco founding team. I took ownership of the backend, led its recovery when production data was lost, and set it up so the next failure raises an alert.",
@@ -162,13 +162,15 @@ export const contractRoles: Role[] = [
     about: "SameGen, a social app from a San Francisco founding team. I took ownership of the existing backend.",
     highlight: { value: "95%", label: "lower cost for AI topic tagging" },
     bullets: [
-      "Led recovery from a production data loss: traced the source, restored the data and verified it **in under 3 hours** from the first report, then rotated credentials the same night.",
+      "Led recovery from a production data loss: traced the source, restored production **the same night** and recovered the remaining hours of data by morning.",
       "Added Sentry to a backend that had no error monitoring, covering the API and both workers, so failures arrive as alerts instead of turning up in log searches.",
       "Cut people search **from 1.6s to 0.4s** and halved the ranked feed, alongside the recommendations work, by moving heavy work out of the request path.",
+      "Wrote concurrency tests that exposed a message-deletion deadlock, then fixed it.",
+      "Built with Claude Code daily and used Greptile for AI code review, checking the output of both before merging.",
       "Turned the CEO’s goals into plans with targets and trade-offs, and advised against infrastructure the product didn’t need yet.",
       "Shipped AI topic tagging on every new post, choosing the model by measured test, at **about 95% lower cost**.",
     ],
-    stack: ["TypeScript", "Bun", "Hono", "PostgreSQL", "Redis"],
+    stack: ["TypeScript", "Bun", "Hono", "PostgreSQL", "Redis", "Docker"],
   },
   {
     id: "turing",
@@ -178,14 +180,13 @@ export const contractRoles: Role[] = [
     end: "2026-01",
     period: "Oct 2024 – Jan 2026",
     location: "Remote",
-    about: "AI agent evaluation and training data for Turing’s enterprise clients.",
+    about: "AI agent evaluation for Turing’s enterprise clients.",
     highlight: { value: "99%", label: "client-rated accuracy, highest of any pod" },
     bullets: [
       "Made Pod Lead within weeks and led 4–6 engineers across time zones to **99% client-rated accuracy**, the highest of any pod. Two of the engineers I mentored became leads.",
-      "Wrote tasks, MCP tool definitions, seeded databases and SQL outcome verifiers inside **reinforcement learning (RL) environments**, then ran AI agents against them and traced their ReAct-style reasoning and tool calls to find where they failed.",
-      "Created and reviewed **supervised fine-tuning (SFT)** data, including multi-turn conversations and chain-of-thought (CoT) traces.",
+      "Built **evals for AI agents** inside RL environments: wrote the tasks, MCP tool definitions, seeded databases and SQL verifiers, then ran the agents and diagnosed where their tool use failed.",
     ],
-    stack: ["Python", "SQL", "AI agents", "RL environments", "SFT", "ReAct", "CoT", "MCP", "Team leadership"],
+    stack: ["Python", "SQL", "AI agents", "Evals", "MCP", "RL environments", "Docker"],
   },
   {
     id: "ernest",
@@ -203,7 +204,7 @@ export const contractRoles: Role[] = [
       "**Cut Go API latency 50%**, moving objectives into their own table with SQL migrations.",
       "Brought the objectives portal into the existing PWA with i18n for a multilingual field workforce, and contributed Go endpoints, Storybook components and code reviews.",
     ],
-    stack: ["TypeScript", "React", "React Query", "Go", "SQL", "Storybook"],
+    stack: ["TypeScript", "React", "React Query", "Go", "PostgreSQL", "Docker", "Storybook"],
   },
 ];
 
@@ -295,7 +296,7 @@ export const fullTimeRoles: Role[] = [
       "Built live classes on Agora RTC for **100+ students**, with WebSocket widgets: a shared canvas, a chess board and a guitar tuner.",
       "Built a video upload pipeline on S3 and Lambda, and did Python data work for the founders’ product research.",
     ],
-    stack: ["React", "TypeScript", "Agora RTC", "WebSockets", "AWS S3", "Lambda", "Python"],
+    stack: ["React", "TypeScript", "GraphQL", "Agora RTC", "WebSockets", "AWS S3", "Lambda", "Python"],
   },
 ];
 
@@ -306,7 +307,7 @@ export const skills: { group: string; items: string[] }[] = [
   { group: "Frontend", items: ["React", "Next.js", "React Query", "WebSockets"] },
   { group: "Data", items: ["PostgreSQL", "Schema design & migrations", "Redis", "DynamoDB"] },
   { group: "Cloud & ops", items: ["AWS (Lambda, S3, SQS)", "Docker", "GitHub Actions", "OpenTelemetry"] },
-  { group: "AI & integrations", items: ["LLM APIs", "RAG", "AI agents", "RL environments", "SFT", "ReAct", "Chain-of-thought (CoT)", "MCP", "Salesforce"] },
+  { group: "AI & integrations", items: ["AI agents", "Evals", "MCP", "RL environments", "RAG", "LLM APIs", "Salesforce"] },
 ];
 
 export const education = {
