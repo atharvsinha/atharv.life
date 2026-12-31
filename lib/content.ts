@@ -18,7 +18,7 @@ export const profile = {
   overlap: "Open to teams worldwide",
   headline: "I make slow, fragile systems fast and reliable.",
   summary:
-    "In 5+ years across B2B SaaS and consumer products, I’ve turned **minutes of waiting into seconds** and **two-month client onboarding into two weeks**. I work in TypeScript, React, Node.js, Python and PostgreSQL, 4+ years of it remote with US and UK teams.",
+    "In 5+ years across B2B SaaS and consumer products, I’ve turned **minutes of waiting into seconds** and **two-month client onboarding into two weeks**. I work in TypeScript, React, Node.js, Python and PostgreSQL, 4+ years of it remote with US and UK teams. On the AI side, I’ve built a **RAG platform**, led a pod **evaluating AI agents** and shipped AI features to production.",
   reach: "UTC+5:30. Easy overlap with Dubai, Singapore, Tokyo and Sydney, and with US mornings.",
   description:
     "Atharv Sinha is a senior full-stack engineer working remotely from India (UTC+5:30), open to remote roles with teams worldwide. 5+ years in TypeScript, React, Node.js, Python and PostgreSQL, owning B2B SaaS and consumer products from schema to production.",
@@ -131,9 +131,19 @@ export type Role = {
   caseStudy?: CaseStudy;
 };
 
+// Short builds, not jobs: no dates and no page of their own.
+export const projects = [
+  {
+    name: "AI content platform",
+    kind: "Client project, under NDA",
+    summary:
+      "Built solo: a Next.js intake, a FastAPI backend with pgvector RAG, and human review in Slack.",
+  },
+];
+
 export const contractGroup = {
   title: "Independent Software Engineer (Contract)",
-  period: "Jun 2024 – Present",
+  period: "Jun 2024 – Nov 2026",
   start: "2024-06",
   location: "Remote",
   about: "Contract engagements with US and UK startups and enterprises.",
@@ -159,21 +169,6 @@ export const contractRoles: Role[] = [
       "Shipped AI topic tagging on every new post, choosing the model by measured test, at **about 95% lower cost**.",
     ],
     stack: ["TypeScript", "Bun", "Hono", "PostgreSQL", "Redis"],
-  },
-  {
-    id: "nda-client",
-    company: "NDA client",
-    role: "Full-Stack Engineer",
-    start: "2026-07",
-    end: "2026-08",
-    period: "Jul – Aug 2026",
-    location: "Remote",
-    about: "AI content platform for a client under NDA. A solo build.",
-    highlight: { value: "Solo", label: "end-to-end build" },
-    bullets: [
-      "Built it end to end: a Next.js intake, a FastAPI backend with a pgvector knowledge base and Perplexity research, LangSmith tracing, and a Slack review step that publishes to Google Docs.",
-    ],
-    stack: ["Next.js", "FastAPI", "pgvector", "RAG", "LangSmith", "Slack API"],
   },
   {
     id: "turing",
